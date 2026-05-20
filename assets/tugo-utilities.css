@@ -1,0 +1,57 @@
+/* TUGO Utility Layer
+   Mobile-first utility classes for upcoming modular sections. */
+.tugo-bg-default { background: var(--tugo-surface-default); }
+.tugo-bg-muted { background: var(--tugo-surface-muted); }
+.tugo-text-primary { color: var(--tugo-text-primary); }
+.tugo-text-muted { color: var(--tugo-text-muted); }
+.tugo-accent { color: var(--tugo-accent); }
+
+.tugo-section { padding-top: var(--tugo-space-xl); padding-bottom: var(--tugo-space-xl); }
+.tugo-section-tight { padding-top: var(--tugo-space-lg); padding-bottom: var(--tugo-space-lg); }
+
+.tugo-stack-xs > * + * { margin-top: var(--tugo-space-xs); }
+.tugo-stack-sm > * + * { margin-top: var(--tugo-space-sm); }
+.tugo-stack-md > * + * { margin-top: var(--tugo-space-md); }
+.tugo-stack-lg > * + * { margin-top: var(--tugo-space-lg); }
+
+.tugo-grid { display: grid; gap: var(--tugo-space-md); }
+.tugo-grid-2 { display: grid; gap: var(--tugo-space-md); }
+
+@media screen and (min-width: 750px) {
+  .tugo-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.tugo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.4rem;
+  padding: 0 1.8rem;
+  border-radius: var(--tugo-radius-md);
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.tugo-btn-primary {
+  background: var(--tugo-accent);
+  color: var(--tugo-color-soft-white);
+}
+
+.tugo-btn-secondary {
+  background: transparent;
+  color: var(--tugo-text-primary);
+  border-color: var(--tugo-color-light-gray);
+}
+
+.tugo-card {
+  background: var(--tugo-surface-default);
+  border: 1px solid var(--tugo-color-light-gray);
+  border-radius: var(--tugo-radius-md);
+  padding: var(--tugo-space-md);
+}
+
+.tugo-media-rounded {
+  border-radius: var(--tugo-radius-lg);
+  overflow: hidden;
+}
