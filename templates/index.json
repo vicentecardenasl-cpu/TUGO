@@ -1,0 +1,379 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "featured_collection": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "collection": "all",
+        "products_to_show": 8,
+        "title": "Featured products",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 44,
+        "padding_bottom": 36
+      }
+    },
+    "featured_product_aUQCaY": {
+      "type": "featured-product",
+      "disabled": true,
+      "blocks": {
+        "text_78MWwQ": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "text_style": "uppercase"
+          }
+        },
+        "title_VDwqWU": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price_qyR33x": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker_rBaFE7": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector_xcTxJx": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_wyVVDX": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "share_tn7apc": {
+          "type": "share",
+          "settings": {
+            "share_label": "Compartir"
+          }
+        }
+      },
+      "block_order": [
+        "text_78MWwQ",
+        "title_VDwqWU",
+        "price_qyR33x",
+        "variant_picker_rBaFE7",
+        "quantity_selector_xcTxJx",
+        "buy_buttons_wyVVDX",
+        "share_tn7apc"
+      ],
+      "name": "t:sections.featured-product.presets.name",
+      "settings": {
+        "product": "rg556",
+        "color_scheme": "",
+        "secondary_background": false,
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "custom_liquid_7RA3xi": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<section style=\"padding: 28px 16px; background: #ffffff;\">\n  <div style=\"max-width: 1100px; margin: 0 auto;\">\n    \n    <div style=\"text-align: center; margin-bottom: 22px;\">\n      <h2 style=\"margin: 0 0 8px; font-size: 28px; line-height: 1.15; color: #111; font-weight: 800;\">\n        ¿Cuál consola es ideal para ti? 🎮\n      </h2>\n      <p style=\"margin: 0; font-size: 15px; line-height: 1.5; color: #666; max-width: 720px; margin-left: auto; margin-right: auto;\">\n        Elige según tu presupuesto, estilo de juego y nivel de potencia. Así encuentras la opción correcta más rápido.\n      </p>\n    </div>\n\n    <div style=\"display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px;\">\n      \n      <!-- CARD 1 -->\n      <div style=\"border: 1px solid #e8e8e8; border-radius: 18px; padding: 18px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);\">\n        <div style=\"display: inline-block; margin-bottom: 10px; font-size: 11px; font-weight: 800; color: #18794e; background: #eef7ee; padding: 6px 10px; border-radius: 999px;\">\n          Mejor precio\n        </div>\n\n        <h3 style=\"margin: 0 0 6px; font-size: 22px; line-height: 1.2; color: #111; font-weight: 800;\">\n          RG36S\n        </h3>\n\n        <p style=\"margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: #555;\">\n          Ideal si quieres entrar al mundo retro handheld con una opción simple, portable y lista para jugar.\n        </p>\n\n        <div style=\"display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;\">\n          <div style=\"font-size: 14px; color: #111;\">✔ Buena para comenzar</div>\n          <div style=\"font-size: 14px; color: #111;\">✔ Fácil de usar</div>\n          <div style=\"font-size: 14px; color: #111;\">✔ Excelente relación precio/diversión</div>\n        </div>\n\n        <a href=\"/products/rg36s-consola-retro-portatil\" style=\"display: block; width: 100%; text-align: center; background: #111; color: #fff; text-decoration: none; padding: 13px 14px; border-radius: 12px; font-size: 14px; font-weight: 800;\">\n          Ver RG36S\n        </a>\n      </div>\n\n      <!-- CARD 2 -->\n      <div style=\"border: 2px solid #111; border-radius: 18px; padding: 18px; background: linear-gradient(180deg,#ffffff 0%,#fafafa 100%); box-shadow: 0 4px 14px rgba(0,0,0,0.06); position: relative;\">\n        <div style=\"display: inline-block; margin-bottom: 10px; font-size: 11px; font-weight: 800; color: #fff; background: #111; padding: 6px 10px; border-radius: 999px;\">\n          Más recomendada\n        </div>\n\n        <h3 style=\"margin: 0 0 6px; font-size: 22px; line-height: 1.2; color: #111; font-weight: 800;\">\n          RG35XX Pro\n        </h3>\n\n        <p style=\"margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: #555;\">\n          La opción más equilibrada para la mayoría: buen precio, gran experiencia retro y excelente punto medio.\n        </p>\n\n        <div style=\"display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;\">\n          <div style=\"font-size: 14px; color: #111;\">✔ Equilibrio entre precio y valor</div>\n          <div style=\"font-size: 14px; color: #111;\">✔ Muy buena para nostalgia y PS1</div>\n          <div style=\"font-size: 14px; color: #111;\">✔ Ideal si quieres ir a la segura</div>\n        </div>\n\n        <a href=\"/products/consola-retro-portatil-rg35xx-pro\" style=\"display: block; width: 100%; text-align: center; background: #111; color: #fff; text-decoration: none; padding: 13px 14px; border-radius: 12px; font-size: 14px; font-weight: 800;\">\n          Ver RG35XX Pro\n        </a>\n      </div>\n\n      <!-- CARD 3 -->\n      <div style=\"border: 1px solid #e8e8e8; border-radius: 18px; padding: 18px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);\">\n        <div style=\"display: inline-block; margin-bottom: 10px; font-size: 11px; font-weight: 800; color: #3347a9; background: #eef2ff; padding: 6px 10px; border-radius: 999px;\">\n          Máxima potencia\n        </div>\n\n        <h3 style=\"margin: 0 0 6px; font-size: 22px; line-height: 1.2; color: #111; font-weight: 800;\">\n          RG556\n        </h3>\n\n        <p style=\"margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: #555;\">\n          Para quienes buscan una experiencia más premium, mejor pantalla y mayor potencia para emular más.\n        </p>\n\n        <div style=\"display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;\">\n          <div style=\"font-size: 14px; color: #111;\">✔ Opción premium</div>\n          <div style=\"font-size: 14px; color: #111;\">✔ Más potencia y mejor experiencia visual</div>\n          <div style=\"font-size: 14px; color: #111;\">✔ Ideal si quieres subir de nivel</div>\n        </div>\n\n        <a href=\"/products/rg556\" style=\"display: block; width: 100%; text-align: center; background: #111; color: #fff; text-decoration: none; padding: 13px 14px; border-radius: 12px; font-size: 14px; font-weight: 800;\">\n          Ver RG556\n        </a>\n      </div>\n    </div>\n\n    <div style=\"margin-top: 18px; text-align: center;\">\n      <a href=\"/collections/consolas-retro\" style=\"display: inline-block; text-decoration: none; font-size: 14px; font-weight: 800; color: #111; border-bottom: 1px solid #111; padding-bottom: 2px;\">\n        Ver todas las consolas\n      </a>\n    </div>\n  </div>\n</section>\n\n<style>\n  @media (min-width: 768px) {\n    section div[style*=\"grid-template-columns: repeat(1, minmax(0, 1fr));\"] {\n      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;\n    }\n  }\n</style>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "custom_liquid_kGtz8h": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<section style=\"padding: 28px 16px; background: #fafafa; border-top: 1px solid #eee; border-bottom: 1px solid #eee;\">\n  <div style=\"max-width: 1100px; margin: 0 auto;\">\n    \n    <div style=\"text-align:center; margin-bottom:18px;\">\n      <h2 style=\"margin:0 0 8px; font-size:28px; font-weight:800; color:#111;\">\n        Compara y elige la ideal 🎮\n      </h2>\n      <p style=\"margin:0; font-size:14px; color:#666;\">\n        Una guía rápida para decidir según presupuesto y nivel.\n      </p>\n    </div>\n\n    <div style=\"overflow-x:auto; border-radius:14px; border:1px solid #e8e8e8; background:#fff;\">\n      <table style=\"width:100%; border-collapse:collapse; min-width:720px; font-size:14px;\">\n        <thead>\n          <tr style=\"background:#111; color:#fff;\">\n            <th style=\"padding:14px; text-align:left;\">Modelo</th>\n            <th style=\"padding:14px; text-align:left;\">Ideal para</th>\n            <th style=\"padding:14px; text-align:left;\">Nivel</th>\n            <th style=\"padding:14px; text-align:left;\">Potencia</th>\n            <th style=\"padding:14px; text-align:left;\">Perfil</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr style=\"border-bottom:1px solid #eee;\">\n            <td style=\"padding:14px; font-weight:800;\">RG36S</td>\n            <td style=\"padding:14px;\">Entrada / mejor precio</td>\n            <td style=\"padding:14px;\">⭐</td>\n            <td style=\"padding:14px;\">Buena</td>\n            <td style=\"padding:14px;\">Primer compra</td>\n          </tr>\n\n          <tr style=\"border-bottom:1px solid #eee; background:#fafafa;\">\n            <td style=\"padding:14px; font-weight:800;\">RG35XX Pro</td>\n            <td style=\"padding:14px;\">Más recomendada</td>\n            <td style=\"padding:14px;\">⭐⭐⭐</td>\n            <td style=\"padding:14px;\">Muy buena</td>\n            <td style=\"padding:14px;\">Equilibrio perfecto</td>\n          </tr>\n\n          <tr style=\"border-bottom:1px solid #eee;\">\n            <td style=\"padding:14px; font-weight:800;\">RG40XX H</td>\n            <td style=\"padding:14px;\">Portabilidad + potencia</td>\n            <td style=\"padding:14px;\">⭐⭐⭐⭐</td>\n            <td style=\"padding:14px;\">Muy buena</td>\n            <td style=\"padding:14px;\">Más compacta</td>\n          </tr>\n\n          <tr style=\"background:#fafafa;\">\n            <td style=\"padding:14px; font-weight:800;\">RG556</td>\n            <td style=\"padding:14px;\">Premium / PS2</td>\n            <td style=\"padding:14px;\">⭐⭐⭐⭐⭐</td>\n            <td style=\"padding:14px;\">Máxima</td>\n            <td style=\"padding:14px;\">Experiencia PRO</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n\n    <div style=\"margin-top:16px; text-align:center;\">\n      <a href=\"/collections/consolas-retro\" style=\"display:inline-block; background:#111; color:#fff; text-decoration:none; padding:12px 18px; border-radius:12px; font-size:14px; font-weight:800;\">\n        Ver todas las consolas\n      </a>\n    </div>\n  </div>\n</section>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "custom_liquid_zBHMhC": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<section style=\"padding: 26px 16px; background: #ffffff;\">\n  <div style=\"max-width: 1100px; margin: 0 auto;\">\n    \n    <div style=\"text-align:center; margin-bottom:18px;\">\n      <h2 style=\"margin:0 0 8px; font-size:28px; font-weight:800; color:#111;\">\n        Compra con confianza ⭐\n      </h2>\n      <p style=\"margin:0; font-size:14px; color:#666;\">\n        Todo pensado para que compres seguro y recibas tu consola sin problemas.\n      </p>\n    </div>\n\n    <div style=\"display:grid; grid-template-columns:repeat(1,minmax(0,1fr)); gap:14px;\">\n      \n      <div style=\"border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;\">\n        <div style=\"font-size:24px; margin-bottom:8px;\">🚚</div>\n        <div style=\"font-size:16px; font-weight:800; color:#111; margin-bottom:6px;\">\n          Envíos a todo Chile\n        </div>\n        <div style=\"font-size:14px; color:#666; line-height:1.5;\">\n          Despacho y seguimiento para que sepas dónde viene tu pedido.\n        </div>\n      </div>\n\n      <div style=\"border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;\">\n        <div style=\"font-size:24px; margin-bottom:8px;\">🔒</div>\n        <div style=\"font-size:16px; font-weight:800; color:#111; margin-bottom:6px;\">\n          Pago 100% seguro\n        </div>\n        <div style=\"font-size:14px; color:#666; line-height:1.5;\">\n          Compra protegida con medios de pago confiables y cifrado seguro.\n        </div>\n      </div>\n\n      <div style=\"border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;\">\n        <div style=\"font-size:24px; margin-bottom:8px;\">🛡️</div>\n        <div style=\"font-size:16px; font-weight:800; color:#111; margin-bottom:6px;\">\n          Garantía por fallas\n        </div>\n        <div style=\"font-size:14px; color:#666; line-height:1.5;\">\n          Respaldo ante fallas de fábrica para comprar con tranquilidad.\n        </div>\n      </div>\n\n      <div style=\"border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;\">\n        <div style=\"font-size:24px; margin-bottom:8px;\">⭐</div>\n        <div style=\"font-size:16px; font-weight:800; color:#111; margin-bottom:6px;\">\n          Más vendidas en Chile\n        </div>\n        <div style=\"font-size:14px; color:#666; line-height:1.5;\">\n          Consolas elegidas por amantes de lo retro en todo el país.\n        </div>\n      </div>\n    </div>\n  </div>\n</section>\n\n<style>\n  @media (min-width: 768px) {\n    section div[style*=\"grid-template-columns:repeat(1,minmax(0,1fr));\"] {\n      grid-template-columns: repeat(4, minmax(0,1fr)) !important;\n    }\n  }\n</style>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "custom_liquid_ctrqgx": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<section style=\"padding: 28px 16px; background: #fafafa;\">\n  <div style=\"max-width: 1100px; margin: 0 auto;\">\n\n    <div style=\"text-align:center; margin-bottom:18px;\">\n      <h2 style=\"margin:0 0 8px; font-size:28px; font-weight:800; color:#111;\">\n        ⭐ Las más vendidas para comprar hoy en Chile\n      </h2>\n      <p style=\"margin:0; font-size:14px; color:#666;\">\n        Modelos elegidos por clientes reales por precio, experiencia y confianza de compra.\n      </p>\n    </div>\n\n    <div style=\"display:grid; grid-template-columns:repeat(1,minmax(0,1fr)); gap:14px;\">\n\n      <!-- R36 PRO WIFI / RG36 ULTRA -->\n      <a href=\"/products/consola-retro-portatil-rg36-ultra\" style=\"text-decoration:none; color:inherit;\">\n        <div style=\"border:2px solid #111; border-radius:16px; padding:18px; background:#fff; box-shadow:0 4px 14px rgba(0,0,0,0.06);\">\n          <div style=\"font-size:12px; font-weight:800; color:#fff; background:#111; display:inline-block; padding:6px 10px; border-radius:999px; margin-bottom:10px;\">\n            #1 Más vendida ⭐\n          </div>\n          <div style=\"font-size:18px; font-weight:800; color:#111; margin-bottom:6px;\">\n            RG36 Ultra\n          </div>\n          <div style=\"font-size:14px; color:#666; line-height:1.5; margin-bottom:12px;\">\n            La opción #1 para la mayoría: equilibrio ideal entre precio, rendimiento y facilidad de uso.\n          </div>\n          <div style=\"font-size:14px; font-weight:800; color:#111;\">\n            Ver oferta →\n          </div>\n        </div>\n      </a>\n\n      <!-- RG35XX PRO -->\n      <a href=\"/products/consola-retro-portatil-rg35xx-pro\" style=\"text-decoration:none; color:inherit;\">\n        <div style=\"border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;\">\n          <div style=\"font-size:12px; font-weight:800; color:#fff; background:#444; display:inline-block; padding:6px 10px; border-radius:999px; margin-bottom:10px;\">\n            Más recomendada 🔥\n          </div>\n          <div style=\"font-size:18px; font-weight:800; color:#111; margin-bottom:6px;\">\n            RG35XX Pro\n          </div>\n          <div style=\"font-size:14px; color:#666; line-height:1.5; margin-bottom:12px;\">\n            Compra segura si buscas buena experiencia retro, buen precio y uso diario sin complicaciones.\n          </div>\n          <div style=\"font-size:14px; font-weight:800; color:#111;\">\n            Ver oferta →\n          </div>\n        </div>\n      </a>\n\n      <!-- RG556 -->\n      <a href=\"/products/rg556\" style=\"text-decoration:none; color:inherit;\">\n        <div style=\"border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;\">\n          <div style=\"font-size:12px; font-weight:800; color:#3347a9; background:#eef2ff; display:inline-block; padding:6px 10px; border-radius:999px; margin-bottom:10px;\">\n            Premium\n          </div>\n          <div style=\"font-size:18px; font-weight:800; color:#111; margin-bottom:6px;\">\n            RG556\n          </div>\n          <div style=\"font-size:14px; color:#666; line-height:1.5; margin-bottom:12px;\">\n            Para quienes quieren subir de nivel: más potencia, mejor pantalla y sensación premium.\n          </div>\n          <div style=\"font-size:14px; font-weight:800; color:#111;\">\n            Ver oferta →\n          </div>\n        </div>\n      </a>\n\n    </div>\n  </div>\n</section>\n\n<style>\n  @media (min-width: 768px) {\n    section div[style*=\"grid-template-columns:repeat(1,minmax(0,1fr));\"] {\n      grid-template-columns: repeat(3, minmax(0,1fr)) !important;\n    }\n  }\n</style>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "pocketarcade_home_guides_46Ggy9": {
+      "type": "pocketarcade-home-guides",
+      "blocks": {
+        "guide_card_rDbFMP": {
+          "type": "guide_card",
+          "settings": {
+            "eyebrow": "Guía recomendada",
+            "title": "¿Cuál consola retro portátil te conviene en Chile?",
+            "text": "Compara rápidamente por presupuesto, potencia y tipo de jugador para elegir bien desde la primera compra.",
+            "cta_label": "Ver guía para elegir mejor →",
+            "link": "/collections/mejor-consola-retro-portatil-en-chile-2026"
+          }
+        },
+        "guide_card_CjREkW": {
+          "type": "guide_card",
+          "settings": {
+            "eyebrow": "Comparativa",
+            "title": "RG36S vs RG35XX Pro: ¿cuál comprar primero?",
+            "text": "Te mostramos diferencias clave en precio, experiencia y facilidad de uso para decidir sin dudas.",
+            "cta_label": "Comparar modelos ahora →",
+            "link": "/pages/comparar-consolas-retro"
+          }
+        },
+        "guide_card_LQyREg": {
+          "type": "guide_card",
+          "settings": {
+            "eyebrow": "Comparativa premium",
+            "title": "RG40XX H vs RG556: potencia y experiencia",
+            "text": "Descubre cuál premium te conviene según rendimiento, comodidad y tipo de juegos que más usas.",
+            "cta_label": "Ver comparativa premium →",
+            "link": "/collections/consola-retro-premium-chile"
+          }
+        },
+        "guide_card_A0Blog01": {
+          "type": "guide_card",
+          "settings": {
+            "eyebrow": "Blog oficial",
+            "title": "Nuevas guías y comparativas 2026",
+            "text": "Revisa análisis rápidos para elegir mejor entre RG36 Ultra, RG35XX Pro, RG40XX H y RG556.",
+            "cta_label": "Ir al blog de guías →",
+            "link": "/blogs/news"
+          }
+        },
+        "guide_card_A0Blog02": {
+          "type": "guide_card",
+          "settings": {
+            "eyebrow": "Comparativa directa",
+            "title": "RG40XX H vs RG35XX Pro en Chile",
+            "text": "Si estás entre estos dos modelos, aquí tienes la comparación más clara para decidir compra.",
+            "cta_label": "Ver comparación completa →",
+            "link": "/blogs/news/rg40xx-h-vs-rg35xx-pro-chile"
+          }
+        },
+        "guide_card_A0Page01": {
+          "type": "guide_card",
+          "settings": {
+            "eyebrow": "Guía de compra",
+            "title": "Cómo elegir entre RG35XX Pro y RG40XX H",
+            "text": "Resumen rápido de diferencias para decidir mejor según presupuesto y estilo de juego.",
+            "cta_label": "Ver guía de modelos →",
+            "link": "/pages/comparar-consolas-retro"
+          }
+        },
+        "guide_card_A0Page02": {
+          "type": "guide_card",
+          "settings": {
+            "eyebrow": "Recomendación 2026",
+            "title": "Mejor consola retro portátil en Chile",
+            "text": "Revisa la guía principal de PocketArcade para elegir una consola con más confianza.",
+            "cta_label": "Ver guía principal →",
+            "link": "/collections/mejor-consola-retro-portatil-en-chile-2026"
+          }
+        }
+      },
+      "block_order": [
+        "guide_card_rDbFMP",
+        "guide_card_CjREkW",
+        "guide_card_LQyREg",
+        "guide_card_A0Blog01",
+        "guide_card_A0Blog02",
+        "guide_card_A0Page01",
+        "guide_card_A0Page02"
+      ],
+      "name": "PA Home Guides",
+      "settings": {
+        "heading": "📚 Guías rápidas para elegir y comprar mejor",
+        "text": "Compara modelos en minutos y elige la consola retro portátil ideal según presupuesto, potencia y estilo de juego.",
+        "bottom_cta_label": "Quiero comparar modelos 🎮",
+        "bottom_cta_link": "/pages/comparar-consolas-retro",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "pocketarcade_home_cta_KcKh44": {
+      "type": "pocketarcade-home-cta",
+      "name": "PA Home CTA",
+      "settings": {
+        "heading": "🎮 ¿No sabes cuál consola elegir?",
+        "text": "Te ayudamos a elegir según precio, potencia y tipo de jugador en pocos clics.",
+        "button_label": "Ver consolas recomendadas 🎮",
+        "button_link": "shopify://collections/consolas-retro",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "custom_liquid_jQLbXe": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div style=\"padding: 28px 16px; text-align: center; max-width: 900px; margin: 0 auto;\">\n  <h2 style=\"font-size: 28px; margin-bottom: 10px;\">🎮 ¿No sabes cuál consola elegir?</h2>\n  <p style=\"font-size: 16px; margin-bottom: 18px; color: #444;\">\n    Compara modelos según precio, potencia y tipo de jugador.\n  </p>\n  <a href=\"/collections/consolas-retro\" style=\"display:inline-block; background:#111; color:#fff; text-decoration:none; padding:14px 24px; border-radius:12px; font-weight:700;\">\n  Ver consolas retro 🎮\n</a>\n</div>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "custom_liquid_zU6jhQ": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div id=\"pa-sticky-mobile-cta\" style=\"\n  position: fixed;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  z-index: 9999;\n  background: rgba(255,255,255,0.96);\n  backdrop-filter: blur(10px);\n  border-top: 1px solid #e8e8e8;\n  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));\n  box-shadow: 0 -6px 20px rgba(0,0,0,0.08);\n\">\n  <div style=\"\n    max-width: 1100px;\n    margin: 0 auto;\n    display: flex;\n    gap: 10px;\n    align-items: center;\n  \">\n    <a href=\"/products/consola-retro-portatil-rg36-ultra\" style=\"\n      flex: 1;\n      display: inline-block;\n      text-align: center;\n      text-decoration: none;\n      background: #111;\n      color: #fff;\n      padding: 12px 10px;\n      border-radius: 12px;\n      font-size: 13px;\n      font-weight: 800;\n      line-height: 1.2;\n    \">\n      Ver RG36 Ultra 🔥\n    </a>\n\n    <a href=\"/collections/consolas-retro\" style=\"\n      flex: 1;\n      display: inline-block;\n      text-align: center;\n      text-decoration: none;\n      background: #f3f3f3;\n      color: #111;\n      padding: 12px 10px;\n      border-radius: 12px;\n      font-size: 13px;\n      font-weight: 800;\n      line-height: 1.2;\n      border: 1px solid #e5e5e5;\n    \">\n      Ver todas\n    </a>\n  </div>\n</div>\n\n<style>\n  @media (min-width: 769px) {\n    #pa-sticky-mobile-cta {\n      display: none !important;\n    }\n  }\n\n  body {\n    padding-bottom: 88px;\n  }\n\n  @media (min-width: 769px) {\n    body {\n      padding-bottom: 0 !important;\n    }\n  }\n</style>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "custom_liquid_UtgHdG": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<section style=\"padding: 28px 16px; background: #fafafa; border-top: 1px solid #eee;\">\n  <div style=\"max-width: 1100px; margin: 0 auto; text-align: center;\">\n\n    <h2 style=\"margin: 0 0 10px; font-size: 28px; font-weight: 800; color: #111;\">\n      Elegidas por fans de lo retro en Chile ⭐\n    </h2>\n\n    <p style=\"margin: 0 auto 22px; font-size: 14px; color: #666; max-width: 720px; line-height: 1.6;\">\n      Consolas diseñadas para quienes quieren volver a jugar clásicos, llevarlos a todas partes y disfrutar una experiencia lista para usar.\n    </p>\n\n    <div style=\"display:grid; grid-template-columns:repeat(1,minmax(0,1fr)); gap:14px;\">\n      \n      <div style=\"background:#fff; border:1px solid #e8e8e8; border-radius:16px; padding:18px;\">\n        <div style=\"font-size:26px; font-weight:900; color:#111; margin-bottom:6px;\">🎮</div>\n        <div style=\"font-size:16px; font-weight:800; color:#111; margin-bottom:4px;\">\n          Consolas listas para jugar\n        </div>\n        <div style=\"font-size:14px; color:#666; line-height:1.5;\">\n          Todo pensado para que empieces a disfrutar desde el primer momento.\n        </div>\n      </div>\n\n      <div style=\"background:#fff; border:1px solid #e8e8e8; border-radius:16px; padding:18px;\">\n        <div style=\"font-size:26px; font-weight:900; color:#111; margin-bottom:6px;\">🚚</div>\n        <div style=\"font-size:16px; font-weight:800; color:#111; margin-bottom:4px;\">\n          Envíos a todo Chile\n        </div>\n        <div style=\"font-size:14px; color:#666; line-height:1.5;\">\n          Compra online con despacho seguro y seguimiento de tu pedido.\n        </div>\n      </div>\n\n      <div style=\"background:#fff; border:1px solid #e8e8e8; border-radius:16px; padding:18px;\">\n        <div style=\"font-size:26px; font-weight:900; color:#111; margin-bottom:6px;\">⭐</div>\n        <div style=\"font-size:16px; font-weight:800; color:#111; margin-bottom:4px;\">\n          Favoritas por su relación precio / diversión\n        </div>\n        <div style=\"font-size:14px; color:#666; line-height:1.5;\">\n          Modelos seleccionados para distintos perfiles y presupuestos.\n        </div>\n      </div>\n\n    </div>\n  </div>\n</section>\n\n<style>\n  @media (min-width: 768px) {\n    section div[style*=\"grid-template-columns:repeat(1,minmax(0,1fr));\"] {\n      grid-template-columns: repeat(3, minmax(0,1fr)) !important;\n    }\n  }\n</style>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "pocketarcade_home_faq_Jt48dA": {
+      "type": "pocketarcade-home-faq",
+      "blocks": {
+        "faq_item_pmcbwb": {
+          "type": "faq_item",
+          "settings": {
+            "question": "🚚 ¿Hacen envíos a todo Chile?",
+            "answer": "Sí, realizamos envíos a todo Chile con seguimiento para que puedas revisar el estado de tu pedido."
+          }
+        },
+        "faq_item_wXCm8G": {
+          "type": "faq_item",
+          "settings": {
+            "question": "🎮 ¿Las consolas vienen con juegos?",
+            "answer": "Sí, nuestras consolas incluyen miles de juegos retro listos para jugar desde el primer momento."
+          }
+        },
+        "faq_item_w8btrp": {
+          "type": "faq_item",
+          "settings": {
+            "question": "🛡️ ¿Tienen garantía?",
+            "answer": "Sí, ofrecemos garantía por fallas de fábrica para que compres con total tranquilidad."
+          }
+        },
+        "faq_item_3XHtK9": {
+          "type": "faq_item",
+          "settings": {
+            "question": "⭐ ¿Cuál consola recomiendan?",
+            "answer": "La RG36 Ultra es actualmente nuestra más vendida por su equilibrio entre precio, rendimiento y conectividad."
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_pmcbwb",
+        "faq_item_wXCm8G",
+        "faq_item_w8btrp",
+        "faq_item_3XHtK9"
+      ],
+      "name": "PA Home FAQ",
+      "settings": {
+        "heading": "Preguntas frecuentes 🎮",
+        "text": "Todo lo que necesitas saber antes de comprar tu consola retro.",
+        "padding_top": 40,
+        "padding_bottom": 52
+      },
+      "disabled": true
+    },
+    "rg36_ultra_authority_a0": {
+      "type": "rg36-ultra-authority",
+      "settings": {
+        "featured_product": "consola-retro-portatil-rg36-ultra",
+        "padding_top": 28,
+        "padding_bottom": 20
+      }
+    },
+    "rg36_ultra_comparison_a0": {
+      "type": "rg36-ultra-comparison",
+      "settings": {
+        "padding_top": 12,
+        "padding_bottom": 24
+      }
+    },
+    "pocketarcade_faq_a0": {
+      "type": "pocketarcade-faq",
+      "settings": {
+        "padding_top": 20,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "rg36_ultra_authority_a0",
+    "custom_liquid_zBHMhC",
+    "rg36_ultra_comparison_a0",
+    "custom_liquid_ctrqgx",
+    "pocketarcade_faq_a0",
+    "pocketarcade_home_guides_46Ggy9",
+    "featured_product_aUQCaY",
+    "featured_collection",
+    "custom_liquid_7RA3xi",
+    "custom_liquid_kGtz8h",
+    "pocketarcade_home_cta_KcKh44",
+    "custom_liquid_jQLbXe",
+    "custom_liquid_zU6jhQ",
+    "custom_liquid_UtgHdG",
+    "pocketarcade_home_faq_Jt48dA"
+  ]
+}
+

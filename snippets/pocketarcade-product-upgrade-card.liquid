@@ -1,0 +1,35 @@
+﻿{% capture pa_product_config %}
+  {% render 'pocketarcade-product-config', product: product %}
+{% endcapture %}
+{% assign pa_product_config = pa_product_config | strip | split: '|||' %}
+{% assign pa_upgrade_url = pa_product_config[8] %}
+{% assign pa_upgrade_label = pa_product_config[9] %}
+{% assign pa_upgrade_title = pa_product_config[10] %}
+{% assign pa_upgrade_text = pa_product_config[11] %}
+{% assign pa_upgrade_note = pa_product_config[12] %}
+{% assign pa_upgrade_badge = pa_product_config[13] %}
+
+{% if pa_upgrade_url != blank %}
+  <div class="pa-pdp-block pa-pdp-upgrade-card">
+    <div class="pa-pdp-upgrade-header">
+      <div class="pa-pdp-upgrade-title">
+        {{ pa_upgrade_title }}
+      </div>
+      <span class="pa-pdp-badge-cool">
+        {{ pa_upgrade_badge }}
+      </span>
+    </div>
+
+    <div class="pa-pdp-upgrade-text">
+      {{ pa_upgrade_text }}
+    </div>
+
+    <div class="pa-pdp-upgrade-note">
+      💡 {{ pa_upgrade_note }}
+    </div>
+
+    <a href="{{ pa_upgrade_url }}" class="pa-pdp-pill-link pa-pdp-pill-link--soft">
+      {{ pa_upgrade_label }}
+    </a>
+  </div>
+{% endif %}

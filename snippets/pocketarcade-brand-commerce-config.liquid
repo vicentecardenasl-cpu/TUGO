@@ -1,0 +1,21 @@
+﻿{% liquid
+  assign pa_brand_name = 'PocketArcade'
+  assign pa_country_name = 'Chile'
+  assign pa_shipping_note = '&#128666; Envios a todo Chile'
+  assign pa_trust_note = '&#128274; Compra segura'
+  assign pa_default_social_hint = '&#127918; Lista para jugar'
+  assign pa_featured_social_hint = '&#9989; Muy elegida por clientes ' | append: pa_brand_name
+  assign pa_featured_top_strip = 'RECOMENDACION ' | append: pa_brand_name | upcase
+  assign pa_premium_footer_note = 'La experiencia mas premium de ' | append: pa_brand_name | append: '.'
+  assign pa_cart_social_proof = '&#11088; Miles de gamers ya compraron en ' | append: pa_brand_name
+  assign pa_cart_shipping_trust = '&#128666; Envio rapido + compra segura'
+  assign pa_cart_progress_title = '&#128274; Compra segura + despacho rapido en ' | append: pa_country_name
+  assign pa_collection_selected_text = 'Consolas seleccionadas por ' | append: pa_brand_name
+  assign pa_collection_easy_buy_text = 'Compra facil desde ' | append: pa_brand_name
+  assign pa_collection_support_text = 'Soporte ' | append: pa_brand_name | append: ' ' | append: pa_country_name
+  assign pa_compare_page_url = '/pages/comparar-consolas-retro'
+  assign pa_budget_collection_url = '/collections/consola-retro-barata-chile'
+  assign pa_premium_collection_url = '/collections/consola-retro-premium-chile'
+  assign pa_best_sellers_collection_url = '/collections/consola-retro-mas-vendida-chile'
+%}
+{{ pa_brand_name }}|||{{ pa_country_name }}|||{{ pa_shipping_note }}|||{{ pa_trust_note }}|||{{ pa_default_social_hint }}|||{{ pa_featured_social_hint }}|||{{ pa_featured_top_strip }}|||{{ pa_premium_footer_note }}|||{{ pa_cart_social_proof }}|||{{ pa_cart_shipping_trust }}|||{{ pa_cart_progress_title }}|||{{ pa_collection_selected_text }}|||{{ pa_collection_easy_buy_text }}|||{{ pa_collection_support_text }}|||{{ pa_compare_page_url }}|||{{ pa_budget_collection_url }}|||{{ pa_premium_collection_url }}|||{{ pa_best_sellers_collection_url }}

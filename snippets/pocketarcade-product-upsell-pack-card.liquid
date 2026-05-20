@@ -1,0 +1,66 @@
+﻿{% if pack_product and pack_product.first_available_variant %}
+  {% capture pa_product_config %}
+    {% render 'pocketarcade-product-config', product: product %}
+  {% endcapture %}
+  {% assign pa_product_config = pa_product_config | strip | split: '|||' %}
+  {% assign pa_pack_upsell_text = pa_product_config[6] %}
+
+  <div class="pa-pdp-upsell-card">
+    {% if pack_product.featured_image %}
+      <img
+        src="{{ pack_product.featured_image | image_url: width: 140 }}"
+        alt="{{ pack_product.title | escape }}"
+        width="72"
+        height="72"
+        loading="lazy"
+        class="pa-pdp-upsell-card__image"
+      >
+    {% endif %}
+
+    <div class="pa-pdp-upsell-card__body">
+      <div class="pa-pdp-upsell-card__header">
+        <div class="pa-pdp-upsell-card__title">
+          {{ pack_product.title }}
+        </div>
+        <span class="pa-pdp-upsell-badge pa-pdp-upsell-badge--combo">
+          Mejor combo
+        </span>
+      </div>
+
+      <div class="pa-pdp-upsell-card__text">
+        {{ pa_pack_upsell_text }}
+      </div>
+
+      <div class="pa-pdp-upsell-price-row">
+        <span class="pa-pdp-upsell-price-current">
+          {{ pack_product.price | money }}
+        </span>
+
+        {% if pack_product.compare_at_price > pack_product.price %}
+          <span class="pa-pdp-upsell-price-compare">
+            {{ pack_product.compare_at_price | money }}
+          </span>
+        {% endif %}
+
+        {% if pack_product.compare_at_price > pack_product.price %}
+          {% assign ahorro = pack_product.compare_at_price | minus: pack_product.price %}
+          <span class="pa-pdp-badge-warm">
+            🔥 Ahorra {{ ahorro | money }} hoy
+          </span>
+        {% else %}
+          <span class="pa-pdp-badge-warm">
+            🔥 Oferta especial hoy
+          </span>
+        {% endif %}
+      </div>
+
+      <button
+        type="button"
+        class="pa-upsell-single-btn pa-pdp-upsell-button"
+        data-variant-id="{{ pack_product.first_available_variant.id }}"
+      >
+        Llevar pack con descuento 🎮
+      </button>
+    </div>
+  </div>
+{% endif %}

@@ -1,0 +1,37 @@
+﻿{% liquid
+  capture pa_brand_config_raw
+    render 'pocketarcade-brand-config'
+  endcapture
+  assign pa_brand_config = pa_brand_config_raw | strip | split: '|||'
+%}
+<div id="pa-sticky-buy-mobile" class="pa-sticky-buy-mobile">
+  <div class="pa-sticky-buy-mobile__inner">
+    <div>
+      <div class="pa-sticky-buy-mobile__meta">{{ pa_brand_config[14] }}</div>
+      <div class="pa-sticky-buy-mobile__price">{{ product.price | money }}</div>
+    </div>
+
+    <button
+      onclick="document.querySelector('button[name=add]').click();"
+      class="pa-sticky-buy-mobile__button"
+    >
+      {{ pa_brand_config[15] }}
+    </button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const sticky = document.getElementById('pa-sticky-buy-mobile');
+    if (!sticky) return;
+
+    const toggleSticky = () => {
+      sticky.style.display = window.scrollY > Number({{ pa_brand_config[16] | json }}) ? 'block' : 'none';
+    };
+
+    if (window.innerWidth <= 768) {
+      window.addEventListener('scroll', toggleSticky, { passive: true });
+      toggleSticky();
+    }
+  });
+</script>

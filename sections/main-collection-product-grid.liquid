@@ -1,0 +1,1531 @@
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.image_shape == 'blob' %}
+  {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+{%- unless section.settings.quick_add == 'none' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+{%- endunless -%}
+
+{%- if section.settings.quick_add == 'standard' -%}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if section.settings.quick_add == 'bulk' -%}
+  <script src="{{ 'quick-add-bulk.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quick-order-list.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    {% capture pa_brand_commerce_config_raw %}
+      {% render 'pocketarcade-brand-commerce-config' %}
+    {% endcapture %}
+    {% assign pa_brand_commerce_config = pa_brand_commerce_config_raw | strip | split: '|||' %}
+    {% assign pa_brand_name = pa_brand_commerce_config[0] %}
+    {% assign pa_country_name = pa_brand_commerce_config[1] %}
+    {% assign pa_collection_selected_text = pa_brand_commerce_config[11] %}
+    {% assign pa_collection_easy_buy_text = pa_brand_commerce_config[12] %}
+    {% assign pa_collection_support_text = pa_brand_commerce_config[13] %}
+    {% assign pa_compare_page_url = pa_brand_commerce_config[14] %}
+    {% assign pa_budget_collection_url = pa_brand_commerce_config[15] %}
+    {% assign pa_premium_collection_url = pa_brand_commerce_config[16] %}
+    {% assign pa_best_sellers_collection_url = pa_brand_commerce_config[17] %}
+    {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
+      <facet-filters-form class="facets facets-vertical-sort page-width small-hide">
+        <form class="facets-vertical-form" id="FacetSortForm">
+          <div class="facet-filters sorting caption">
+            <div class="facet-filters__field">
+              <h2 class="facet-filters__label caption-large text-body">
+                <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
+              </h2>
+              <div class="select">
+                {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+                <select
+                  name="sort_by"
+                  class="facet-filters__sort select__select caption-large"
+                  id="SortBy"
+                  aria-describedby="a11y-refresh-page-message"
+                >
+                  {%- for option in collection.sort_options -%}
+                    <option
+                      value="{{ option.value | escape }}"
+                      {% if option.value == sort_by %}
+                        selected="selected"
+                      {% endif %}
+                    >
+                      {{ option.name | escape }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                <span class="svg-wrapper">
+                  {{- 'icon-caret.svg' | inline_asset_content -}}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-count-vertical light" role="status">
+            <h2 class="product-count__text text-body">
+              <span id="ProductCountDesktop">
+                {%- if collection.results_count -%}
+                  {{
+                    'templates.search.results_with_count'
+                    | t: terms: collection.terms, count: collection.results_count
+                  }}
+                {%- elsif collection.products_count == collection.all_products_count -%}
+                  {{ 'products.facets.product_count_simple' | t: count: collection.products_count }}
+                {%- else -%}
+                  {{
+                    'products.facets.product_count'
+                    | t: product_count: collection.products_count, count: collection.all_products_count
+                  }}
+                {%- endif -%}
+              </span>
+            </h2>
+            {%- render 'loading-spinner' -%}
+          </div>
+        </form>
+      </facet-filters-form>
+    {%- endif -%}
+
+    <div class="{% if section.settings.filter_type == 'vertical' %}facets-vertical page-width{% endif %}">
+      {{ 'component-facets.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+
+      {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+        <aside
+          aria-labelledby="verticalTitle"
+          class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+          id="main-collection-filters"
+          data-id="{{ section.id }}"
+        >
+          {% render 'facets',
+            results: collection,
+            enable_filtering: section.settings.enable_filtering,
+            enable_sorting: section.settings.enable_sorting,
+            filter_type: section.settings.filter_type,
+            paginate: paginate
+          %}
+        </aside>
+      {%- endif -%}
+
+      <div
+        class="product-grid-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+        id="ProductGridContainer"
+        {% if settings.animations_reveal_on_scroll %}
+          data-cascade
+        {% endif %}
+      >
+        {%- if collection.products.size == 0 -%}
+          <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
+            <div class="loading-overlay gradient"></div>
+            <div class="title-wrapper center">
+              <h2 class="title title--primary">
+                {{ 'sections.collection_template.empty' | t -}}
+                <br>
+                {{
+                  'sections.collection_template.use_fewer_filters_html'
+                  | t: link: collection.url, class: 'underlined-link link'
+                }}
+              </h2>
+            </div>
+          </div>
+        {%- else -%}
+          <div class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}">
+            <div class="loading-overlay gradient"></div>
+
+            {% if collection.handle == 'consola-retro-portatil-por-precio' %}
+              <div style="max-width:1100px; margin:0 auto 34px auto; font-family:Arial, sans-serif; color:#111; line-height:1.6; padding:0 16px;">
+
+                <h2 style="font-size:36px; line-height:1.2; margin:0 0 12px 0; text-align:center; color:#111;">
+                  Consola retro portátil por precio en Chile 2026 🎮
+                </h2>
+
+                <p style="font-size:18px; line-height:1.6; color:#444; text-align:center; max-width:900px; margin:0 auto 28px auto;">
+                  Encuentra la mejor consola retro portátil según tu presupuesto. Desde modelos económicos para empezar a jugar hasta opciones premium con mejor potencia, pantalla y experiencia. Todas listas para usar, con despacho en Chile y enfocadas en nostalgia real.
+                </p>
+
+                <div style="background:#f8f8f8; border:1px solid #e8e8e8; border-radius:18px; padding:22px 18px; margin-bottom:20px; text-align:center;">
+                  <div style="font-size:14px; font-weight:800; color:#111; margin-bottom:8px;">
+                    🎯 Elige tu consola según tu presupuesto
+                  </div>
+                  <div style="font-size:15px; color:#555; max-width:760px; margin:0 auto;">
+                    Si no sabes cuál comprar, aquí te dejamos una guía rápida para elegir la consola retro portátil ideal según cuánto quieres invertir.
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-bottom:20px;">
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:13px; font-weight:800; color:#666; margin-bottom:8px;">
+                      💸 MENOS DE $50.000
+                    </div>
+                    <div style="font-size:19px; font-weight:800; color:#111; margin-bottom:10px;">
+                      Para empezar sin gastar de más
+                    </div>
+                    <div style="font-size:14px; color:#555; margin-bottom:12px;">
+                      Ideal si buscas una consola retro barata, portable y lista para jugar desde el primer día.
+                    </div>
+                    <ul style="padding-left:18px; margin:0; color:#333; font-size:14px;">
+                      <li>Buena opción de entrada</li>
+                      <li>Fácil de usar</li>
+                      <li>Perfecta para regalo o nostalgia casual</li>
+                    </ul>
+                    <div style="margin-top:14px; font-size:13px; font-weight:700; color:#111;">
+                      Recomendadas: RG36S / RG36 Ultra
+                    </div>
+                  </div>
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:13px; font-weight:800; color:#666; margin-bottom:8px;">
+                      ⚖️ ENTRE $50.000 Y $90.000
+                    </div>
+                    <div style="font-size:19px; font-weight:800; color:#111; margin-bottom:10px;">
+                      Mejor equilibrio entre precio y experiencia
+                    </div>
+                    <div style="font-size:14px; color:#555; margin-bottom:12px;">
+                      Para quienes quieren una experiencia más cómoda, mejor diseño y excelente relación precio/calidad.
+                    </div>
+                    <ul style="padding-left:18px; margin:0; color:#333; font-size:14px;">
+                      <li>Más valor por tu dinero</li>
+                      <li>Muy buena opción para uso frecuente</li>
+                      <li>Nivel recomendado para la mayoría</li>
+                    </ul>
+                    <div style="margin-top:14px; font-size:13px; font-weight:700; color:#111;">
+                      Recomendadas: RG35XX Pro / RG40XX H
+                    </div>
+                  </div>
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:13px; font-weight:800; color:#666; margin-bottom:8px;">
+                      🔥 MÁS DE $100.000
+                    </div>
+                    <div style="font-size:19px; font-weight:800; color:#111; margin-bottom:10px;">
+                      Para quienes quieren ir a otro nivel
+                    </div>
+                    <div style="font-size:14px; color:#555; margin-bottom:12px;">
+                      Si buscas una consola retro premium con mejor pantalla, más potencia y una experiencia más completa.
+                    </div>
+                    <ul style="padding-left:18px; margin:0; color:#333; font-size:14px;">
+                      <li>Más potencia</li>
+                      <li>Mejor pantalla</li>
+                      <li>Ideal para regalarte algo superior</li>
+                    </ul>
+                    <div style="margin-top:14px; font-size:13px; font-weight:700; color:#111;">
+                      Recomendada: RG556
+                    </div>
+                  </div>
+
+                </div>
+
+                <div style="background:#111; color:#fff; border-radius:18px; padding:20px 18px; text-align:center;">
+                  <div style="font-size:18px; font-weight:800; margin-bottom:8px;">
+                    ¿Quieres decidir más rápido?
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8; margin-bottom:14px; max-width:760px; margin-left:auto; margin-right:auto;">
+                    Si buscas la opción más económica, parte por la RG36S. Si quieres mejor equilibrio, revisa la RG35XX Pro o la RG40XX H. Si quieres una experiencia premium, la RG556 es la mejor apuesta.
+                  </div>
+                  <div style="font-size:13px; font-weight:700;">
+                    👇 Revisa las opciones disponibles más abajo
+                  </div>
+                </div>
+
+              </div>
+
+            {% elsif collection.handle == 'consolas-retro-con-juegos-incluidos' %}
+              <div style="max-width:1100px; margin:0 auto 34px auto; font-family:Arial, sans-serif; color:#111; line-height:1.6; padding:0 16px;">
+
+                <h2 style="font-size:36px; line-height:1.2; margin:0 0 12px 0; text-align:center; color:#111;">
+                  Consolas retro con juegos incluidos en Chile 🎮
+                </h2>
+
+                <p style="font-size:18px; line-height:1.6; color:#444; text-align:center; max-width:900px; margin:0 auto 28px auto;">
+                  Compra consolas retro con juegos incluidos, listas para jugar desde el primer minuto. Sin configuraciones complejas, sin internet y con despacho rápido en Chile.
+                </p>
+
+                <div style="background:#f8f8f8; border:1px solid #e8e8e8; border-radius:18px; padding:22px 18px; margin-bottom:20px; text-align:center;">
+                  <div style="font-size:14px; font-weight:800; color:#111; margin-bottom:8px;">
+                    ✅ Todas vienen listas para jugar
+                  </div>
+                  <div style="font-size:15px; color:#555; max-width:760px; margin:0 auto;">
+                    Si buscas una consola retro con miles de juegos incluidos y sin configuraciones enredadas, esta colección está hecha para ti.
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-bottom:20px;">
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:13px; font-weight:800; color:#666; margin-bottom:8px;">
+                      🎮 LISTAS PARA JUGAR
+                    </div>
+                    <div style="font-size:19px; font-weight:800; color:#111; margin-bottom:10px;">
+                      Sin configuraciones difíciles
+                    </div>
+                    <div style="font-size:14px; color:#555; margin-bottom:12px;">
+                      Ideal para quienes quieren prender la consola y empezar a jugar de inmediato.
+                    </div>
+                    <ul style="padding-left:18px; margin:0; color:#333; font-size:14px;">
+                      <li>Experiencia plug & play</li>
+                      <li>Perfectas para regalo</li>
+                      <li>Muy fáciles de usar</li>
+                    </ul>
+                  </div>
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:13px; font-weight:800; color:#666; margin-bottom:8px;">
+                      🕹️ MILES DE JUEGOS CLÁSICOS
+                    </div>
+                    <div style="font-size:19px; font-weight:800; color:#111; margin-bottom:10px;">
+                      Nostalgia real en un solo equipo
+                    </div>
+                    <div style="font-size:14px; color:#555; margin-bottom:12px;">
+                      Revive títulos clásicos y lleva tu consola contigo a cualquier lugar.
+                    </div>
+                    <ul style="padding-left:18px; margin:0; color:#333; font-size:14px;">
+                      <li>Todo en un solo dispositivo</li>
+                      <li>Juegos listos desde el primer día</li>
+                      <li>Ideal para partidas rápidas o largas</li>
+                    </ul>
+                  </div>
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:13px; font-weight:800; color:#666; margin-bottom:8px;">
+                      🚚 DESPACHO EN CHILE
+                    </div>
+                    <div style="font-size:19px; font-weight:800; color:#111; margin-bottom:10px;">
+                      Compra fácil y sin complicarte
+                    </div>
+                    <div style="font-size:14px; color:#555; margin-bottom:12px;">
+                      Encuentra modelos de entrada, intermedios y premium con entrega en Chile.
+                    </div>
+                    <ul style="padding-left:18px; margin:0; color:#333; font-size:14px;">
+                      <li>Opciones para distintos presupuestos</li>
+                      <li>{{ pa_collection_selected_text }}</li>
+                      <li>Experiencia simple de compra</li>
+                    </ul>
+                  </div>
+
+                </div>
+
+                <div style="background:#111; color:#fff; border-radius:18px; padding:20px 18px; text-align:center;">
+                  <div style="font-size:18px; font-weight:800; margin-bottom:8px;">
+                    ¿Cuál elegir?
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8; margin-bottom:14px; max-width:760px; margin-left:auto; margin-right:auto;">
+                    Si quieres una opción simple y económica, revisa la RG36S. Si buscas más equilibrio, mira la RG35XX Pro o la RG40XX H. Si quieres una experiencia premium, la RG556 es la más completa.
+                  </div>
+                  <div style="font-size:13px; font-weight:700;">
+                    👇 Descubre las opciones disponibles
+                  </div>
+                </div>
+
+              </div>
+
+            {% elsif collection.handle == 'consola-retro-barata-chile' %}
+              <div style="max-width:1100px; margin:0 auto 34px auto; font-family:Arial, sans-serif; color:#111; line-height:1.6; padding:0 16px;">
+
+                <h2 style="font-size:36px; line-height:1.2; margin:0 0 12px 0; text-align:center; color:#111;">
+                  Consola retro barata en Chile 🎮
+                </h2>
+
+                <p style="font-size:18px; line-height:1.6; color:#444; text-align:center; max-width:900px; margin:0 auto 28px auto;">
+                  Descubre consolas retro baratas con juegos incluidos, listas para jugar y perfectas para revivir clásicos sin gastar de más. Opciones económicas con despacho en Chile.
+                </p>
+
+                <div style="background:#f8f8f8; border:1px solid #e8e8e8; border-radius:18px; padding:22px 18px; margin-bottom:20px; text-align:center;">
+                  <div style="font-size:14px; font-weight:800; color:#111; margin-bottom:8px;">
+                    💸 Opciones económicas para empezar
+                  </div>
+                  <div style="font-size:15px; color:#555; max-width:760px; margin:0 auto;">
+                    Si buscas una consola retro portátil barata, aquí encontrarás modelos ideales para entrar al mundo retro con buena experiencia y precio accesible.
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-bottom:20px;">
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:13px; font-weight:800; color:#666; margin-bottom:8px;">
+                      ✅ PRECIO ACCESIBLE
+                    </div>
+                    <div style="font-size:19px; font-weight:800; color:#111; margin-bottom:10px;">
+                      Buena puerta de entrada
+                    </div>
+                    <div style="font-size:14px; color:#555; margin-bottom:12px;">
+                      Consolas ideales para quienes quieren nostalgia, portabilidad y juegos incluidos sin pagar de más.
+                    </div>
+                    <ul style="padding-left:18px; margin:0; color:#333; font-size:14px;">
+                      <li>Excelente para empezar</li>
+                      <li>Muy buena relación precio/diversión</li>
+                      <li>Perfectas para regalo</li>
+                    </ul>
+                  </div>
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:13px; font-weight:800; color:#666; margin-bottom:8px;">
+                      🎮 JUEGOS INCLUIDOS
+                    </div>
+                    <div style="font-size:19px; font-weight:800; color:#111; margin-bottom:10px;">
+                      Listas para jugar
+                    </div>
+                    <div style="font-size:14px; color:#555; margin-bottom:12px;">
+                      Enciende la consola, elige un juego y empieza. Sin configuraciones difíciles ni procesos enredados.
+                    </div>
+                    <ul style="padding-left:18px; margin:0; color:#333; font-size:14px;">
+                      <li>Experiencia plug & play</li>
+                      <li>Uso simple</li>
+                      <li>Ideal para nostalgia casual</li>
+                    </ul>
+                  </div>
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:13px; font-weight:800; color:#666; margin-bottom:8px;">
+                      🚚 DESPACHO EN CHILE
+                    </div>
+                    <div style="font-size:19px; font-weight:800; color:#111; margin-bottom:10px;">
+                      {{ pa_collection_easy_buy_text }}
+                    </div>
+                    <div style="font-size:14px; color:#555; margin-bottom:12px;">
+                      Modelos económicos seleccionados para quienes priorizan precio, facilidad de uso y diversión.
+                    </div>
+                    <ul style="padding-left:18px; margin:0; color:#333; font-size:14px;">
+                      <li>Compra simple</li>
+                      <li>Opciones seleccionadas</li>
+                      <li>Buenas para tráfico frío</li>
+                    </ul>
+                  </div>
+
+                </div>
+
+                <div style="background:#111; color:#fff; border-radius:18px; padding:20px 18px; text-align:center;">
+                  <div style="font-size:18px; font-weight:800; margin-bottom:8px;">
+                    ¿Cuál te conviene?
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8; margin-bottom:14px; max-width:760px; margin-left:auto; margin-right:auto;">
+                    Si quieres lo más económico para empezar, parte por la RG36S. Si quieres algo mejor manteniendo buen precio, revisa la RG36 Ultra o la RG35XX Pro.
+                  </div>
+                  <div style="font-size:13px; font-weight:700;">
+                    👇 Mira las opciones disponibles
+                  </div>
+                </div>
+
+              </div>
+
+            {% elsif collection.handle == 'consola-retro-premium-chile' %}
+              <div style="max-width:1100px; margin:0 auto 34px auto; font-family:Arial, sans-serif; color:#111; line-height:1.6; padding:0 16px;">
+
+                <h2 style="font-size:36px; line-height:1.2; margin:0 0 12px 0; text-align:center; color:#111;">
+                  Consola retro premium en Chile 🎮
+                </h2>
+
+                <p style="font-size:18px; line-height:1.6; color:#444; text-align:center; max-width:900px; margin:0 auto 28px auto;">
+                  Descubre consolas retro premium con mejor pantalla, más potencia y una experiencia superior para quienes buscan jugar a otro nivel. Modelos seleccionados con despacho en Chile.
+                </p>
+
+                <div style="background:#f8f8f8; border:1px solid #e8e8e8; border-radius:18px; padding:22px 18px; margin-bottom:20px; text-align:center;">
+                  <div style="font-size:14px; font-weight:800; color:#111; margin-bottom:8px;">
+                    🔥 Experiencia premium real
+                  </div>
+                  <div style="font-size:15px; color:#555; max-width:760px; margin:0 auto;">
+                    Si buscas una consola retro portátil premium, aquí encontrarás modelos con más potencia, mejor ergonomía y pantallas de nivel superior.
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-bottom:20px;">
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:13px; font-weight:800; color:#666; margin-bottom:8px;">
+                      ⚡ MÁS POTENCIA
+                    </div>
+                    <div style="font-size:19px; font-weight:800; color:#111; margin-bottom:10px;">
+                      Jugar con mejor rendimiento
+                    </div>
+                    <div style="font-size:14px; color:#555; margin-bottom:12px;">
+                      Consolas pensadas para quienes quieren una experiencia más fluida, sólida y avanzada.
+                    </div>
+                    <ul style="padding-left:18px; margin:0; color:#333; font-size:14px;">
+                      <li>Mayor nivel de rendimiento</li>
+                      <li>Experiencia más completa</li>
+                      <li>Ideal para usuarios exigentes</li>
+                    </ul>
+                  </div>
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:13px; font-weight:800; color:#666; margin-bottom:8px;">
+                      🖥️ MEJOR PANTALLA
+                    </div>
+                    <div style="font-size:19px; font-weight:800; color:#111; margin-bottom:10px;">
+                      Más comodidad visual
+                    </div>
+                    <div style="font-size:14px; color:#555; margin-bottom:12px;">
+                      Pantallas y formato mejorados para sesiones de juego más cómodas y una experiencia visual superior.
+                    </div>
+                    <ul style="padding-left:18px; margin:0; color:#333; font-size:14px;">
+                      <li>Más inmersión</li>
+                      <li>Mejor sensación premium</li>
+                      <li>Mayor comodidad de uso</li>
+                    </ul>
+                  </div>
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:13px; font-weight:800; color:#666; margin-bottom:8px;">
+                      🎁 TICKET MÁS ALTO
+                    </div>
+                    <div style="font-size:19px; font-weight:800; color:#111; margin-bottom:10px;">
+                      Ideal para regalar o subir de nivel
+                    </div>
+                    <div style="font-size:14px; color:#555; margin-bottom:12px;">
+                      Perfectas para quienes quieren regalar algo más premium o comprar una consola superior.
+                    </div>
+                    <ul style="padding-left:18px; margin:0; color:#333; font-size:14px;">
+                      <li>Mayor percepción de valor</li>
+                      <li>Más margen para bundles</li>
+                      <li>Excelente para upsells</li>
+                    </ul>
+                  </div>
+
+                </div>
+
+                <div style="background:#111; color:#fff; border-radius:18px; padding:20px 18px; text-align:center;">
+                  <div style="font-size:18px; font-weight:800; margin-bottom:8px;">
+                    ¿Qué opción premium elegir?
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8; margin-bottom:14px; max-width:760px; margin-left:auto; margin-right:auto;">
+                    Si quieres un formato premium horizontal con gran experiencia, revisa la RG40XX H. Si buscas potencia, pantalla y sensación más completa, la RG556 es la mejor apuesta.
+                  </div>
+                  <div style="font-size:13px; font-weight:700;">
+                    👇 Descubre las opciones premium
+                  </div>
+                </div>
+
+              </div>
+
+            {% elsif collection.handle == 'consola-retro-para-regalo' %}
+              <div style="max-width:1100px; margin:0 auto 34px auto; font-family:Arial, sans-serif; color:#111; line-height:1.6; padding:0 16px;">
+
+                <h2 style="font-size:36px; line-height:1.2; margin:0 0 12px 0; text-align:center; color:#111;">
+                  Consola retro para regalo en Chile 🎁🎮
+                </h2>
+
+                <p style="font-size:18px; line-height:1.6; color:#444; text-align:center; max-width:900px; margin:0 auto 28px auto;">
+                  El regalo perfecto para sorprender con nostalgia, diversión y miles de juegos clásicos listos para jugar.
+                </p>
+
+                <div style="background:#111; color:#fff; border-radius:18px; padding:20px 18px; text-align:center; margin-bottom:20px;">
+                  <div style="font-size:18px; font-weight:800; margin-bottom:8px;">
+                    🎁 Regalo perfecto para cualquier edad
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8;">
+                    Ideal para cumpleaños, Navidad, Día del Padre y regalos sorpresa.
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-bottom:20px;">
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:18px; font-weight:800; margin-bottom:8px;">
+                      👨 Para adultos nostálgicos
+                    </div>
+                    <div style="font-size:14px; color:#555;">
+                      Perfecto para quienes crecieron con PS1, GBA, SNES y PSP.
+                    </div>
+                  </div>
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:18px; font-weight:800; margin-bottom:8px;">
+                      👦 Para niños y adolescentes
+                    </div>
+                    <div style="font-size:14px; color:#555;">
+                      Un regalo entretenido, portable y muy fácil de usar.
+                    </div>
+                  </div>
+
+                  <div style="border:1px solid #e6e6e6; border-radius:16px; padding:18px; background:#fff;">
+                    <div style="font-size:18px; font-weight:800; margin-bottom:8px;">
+                      💎 Regalo premium
+                    </div>
+                    <div style="font-size:14px; color:#555;">
+                      Modelos como RG556 aumentan percepción de valor y ticket promedio.
+                    </div>
+                  </div>
+
+                </div>
+
+                <div style="background:#111; color:#fff; border-radius:18px; padding:20px 18px; text-align:center;">
+                  <div style="font-size:18px; font-weight:800; margin-bottom:8px;">
+                    🎯 ¿Cuál regalar?
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8;">
+                    Para regalo económico: RG36S. Para sorprender fuerte: RG556.
+                  </div>
+                </div>
+
+              </div>
+
+            {% elsif collection.handle == 'consola-retro-envio-a-todo-chile' %}
+              <div style="max-width:1100px; margin:0 auto 34px auto; font-family:Arial, sans-serif; color:#111; line-height:1.6; padding:0 16px;">
+
+                <h2 style="font-size:36px; line-height:1.2; margin:0 0 12px 0; text-align:center; color:#111;">
+                  Consola retro con envío a todo Chile 🎮
+                </h2>
+
+                <p style="font-size:18px; line-height:1.6; color:#444; text-align:center; max-width:900px; margin:0 auto 28px auto;">
+                  Compra tu consola retro portátil con despacho a Santiago y regiones. Juegos incluidos, lista para usar y con cobertura nacional.
+                </p>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:20px;">
+                  <div style="padding:16px;border:1px solid #eee;border-radius:14px;text-align:center;background:#fff;">
+                    <div style="font-size:28px;">📦</div>
+                    <p style="font-weight:700;margin:8px 0 6px;">Despacho nacional</p>
+                    <p style="font-size:14px;color:#666;">Envíos a Santiago y regiones</p>
+                  </div>
+                  <div style="padding:16px;border:1px solid #eee;border-radius:14px;text-align:center;background:#fff;">
+                    <div style="font-size:28px;">🎮</div>
+                    <p style="font-weight:700;margin:8px 0 6px;">Juegos incluidos</p>
+                    <p style="font-size:14px;color:#666;">Lista para jugar desde el día 1</p>
+                  </div>
+                  <div style="padding:16px;border:1px solid #eee;border-radius:14px;text-align:center;background:#fff;">
+                    <div style="font-size:28px;">🔒</div>
+                    <p style="font-weight:700;margin:8px 0 6px;">Compra segura</p>
+                    <p style="font-size:14px;color:#666;">{{ pa_collection_support_text }}</p>
+                  </div>
+                </div>
+
+                <div style="background:#111; color:#fff; border-radius:18px; padding:20px 18px; text-align:center;">
+                  <div style="font-size:18px; font-weight:800; margin-bottom:8px;">
+                    Compra desde cualquier región de Chile
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8; max-width:760px; margin:0 auto;">
+                    Desde modelos de entrada como la RG36S hasta opciones premium como la RG556, todas están pensadas para una experiencia simple, portátil y nostálgica.
+                  </div>
+                </div>
+
+              </div>
+
+            {% elsif collection.handle == 'consola-retro-mas-vendida-chile' %}
+              <div style="max-width:1100px; margin:0 auto 34px auto; font-family:Arial, sans-serif; color:#111; line-height:1.6; padding:0 16px;">
+
+                <h2 style="font-size:36px; line-height:1.2; margin:0 0 12px 0; text-align:center; color:#111;">
+                  Consolas retro más vendidas en Chile 🎮
+                </h2>
+
+                <p style="font-size:18px; line-height:1.6; color:#444; text-align:center; max-width:900px; margin:0 auto 28px auto;">
+                  Descubre las consolas favoritas de nuestros clientes. Modelos con juegos incluidos, listas para usar y envío a todo Chile.
+                </p>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:20px;">
+                  <div style="padding:16px;border:1px solid #eee;border-radius:14px;text-align:center;background:#fff;">
+                    <div style="font-size:28px;">🔥</div>
+                    <p style="font-weight:700;margin:8px 0 6px;">RG35XX Pro</p>
+                    <p style="font-size:14px;color:#666;">La más equilibrada y vendida</p>
+                  </div>
+                  <div style="padding:16px;border:1px solid #eee;border-radius:14px;text-align:center;background:#fff;">
+                    <div style="font-size:28px;">💰</div>
+                    <p style="font-weight:700;margin:8px 0 6px;">RG36S</p>
+                    <p style="font-size:14px;color:#666;">La mejor para empezar</p>
+                  </div>
+                  <div style="padding:16px;border:1px solid #eee;border-radius:14px;text-align:center;background:#fff;">
+                    <div style="font-size:28px;">🚀</div>
+                    <p style="font-weight:700;margin:8px 0 6px;">RG556</p>
+                    <p style="font-size:14px;color:#666;">Alta gama premium</p>
+                  </div>
+                </div>
+
+                <div style="background:#111; color:#fff; border-radius:18px; padding:20px 18px; text-align:center;">
+                  <div style="font-size:18px; font-weight:800; margin-bottom:8px;">
+                    Las más elegidas por nuestros clientes
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8; max-width:760px; margin:0 auto;">
+                    Si buscas irte a la segura, aquí encontrarás las consolas con mejor relación precio, experiencia y demanda en Chile.
+                  </div>
+                </div>
+
+              </div>
+            {% endif %}
+
+            <style>
+  .collection {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding-left: 72px !important;
+    padding-right: 72px !important;
+  }
+
+  .collection.page-width {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding-left: 72px !important;
+    padding-right: 72px !important;
+    box-sizing: border-box !important;
+  }
+
+  #ProductGridContainer {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .product-grid-container {
+    width: 100% !important;
+    min-height: 200px;
+  }
+
+  .product-grid-container.scroll-trigger {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #product-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(260px, 320px)) !important;
+  gap: 24px !important;
+  justify-content: center !important;
+  align-items: start !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#product-grid > .grid__item {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+
+#product-grid .card-wrapper,
+#product-grid .card,
+#product-grid .card__inner,
+#product-grid .card__content,
+#product-grid .card__media {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+@media screen and (max-width: 1199px) and (min-width: 990px) {
+  #product-grid {
+    grid-template-columns: repeat(3, minmax(240px, 300px)) !important;
+    gap: 22px !important;
+    justify-content: center !important;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .collection,
+  .collection.page-width {
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+  }
+
+  #product-grid {
+  grid-template-columns: repeat(2, minmax(220px, 280px)) !important;
+  gap: 18px !important;
+  justify-content: center !important;
+}
+
+@media screen and (max-width: 749px) {
+  .collection,
+  .collection.page-width {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  #product-grid {
+  grid-template-columns: repeat(2, minmax(150px, 1fr)) !important;
+  gap: 14px !important;
+  justify-content: center !important;
+}
+
+@media screen and (max-width: 520px) {
+  #product-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+}
+</style>
+
+            <ul
+  id="product-grid"
+  data-id="{{ section.id }}"
+  class="
+    grid product-grid
+    {% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %}
+  "
+  style="
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:24px;
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+    padding-left:40px;
+    padding-right:40px;
+    box-sizing:border-box;
+    list-style:none;
+  "
+>
+
+              {% assign skip_card_product_styles = false %}
+              {%- for product in collection.products -%}
+                {% assign lazy_load = false %}
+                {%- if forloop.index > 2 -%}
+                  {%- assign lazy_load = true -%}
+                {%- endif -%}
+                <li
+                  class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                  {% if settings.animations_reveal_on_scroll %}
+                    data-cascade
+                    style="--animation-order: {{ forloop.index }};"
+                  {% endif %}
+                >
+                  {% render 'card-product',
+                    card_product: product,
+                    media_aspect_ratio: section.settings.image_ratio,
+                    image_shape: section.settings.image_shape,
+                    show_secondary_image: section.settings.show_secondary_image,
+                    show_vendor: section.settings.show_vendor,
+                    show_rating: section.settings.show_rating,
+                    lazy_load: lazy_load,
+                    skip_styles: skip_card_product_styles,
+                    quick_add: section.settings.quick_add,
+                    section_id: section.id
+                  %}
+                </li>
+                {%- assign skip_card_product_styles = true -%}
+              {%- endfor -%}
+            </ul>
+
+            {%- if paginate.pages > 1 -%}
+              {% render 'pagination', paginate: paginate, anchor: '' %}
+            {%- endif -%}
+
+            {% render 'pocketarcade-collection-after-grid' %}
+
+            {% if collection.handle == 'consola-retro-portatil-por-precio' %}
+              <div style="max-width:980px; margin:40px auto 0 auto; font-family:Arial, sans-serif; color:#111; line-height:1.7; padding:0 16px;">
+
+                <section style="margin-bottom:34px;">
+                  <h2 style="font-size:28px; margin-bottom:14px; text-align:center;">
+                    ¿Qué consola retro portátil conviene más según tu presupuesto?
+                  </h2>
+                  <p style="font-size:16px; color:#444; text-align:center; max-width:880px; margin:0 auto;">
+                    Elegir una consola retro portátil no depende solo del modelo: también depende de cuánto quieres invertir y qué tipo de experiencia buscas. Hay opciones económicas para jugar títulos clásicos sin complicaciones, modelos intermedios con mejor equilibrio entre precio y comodidad, y consolas premium para quienes quieren una experiencia superior.
+                  </p>
+                </section>
+
+                <section style="margin-bottom:28px;">
+                  <h2 style="font-size:24px; margin-bottom:10px;">
+                    Consolas retro económicas en Chile
+                  </h2>
+                  <p style="font-size:16px; color:#444;">
+                    Si buscas una consola retro barata en Chile, las opciones de entrada son ideales para comenzar. Son fáciles de usar, cómodas para partidas casuales y perfectas para quienes quieren revivir juegos clásicos sin gastar demasiado. En esta categoría destacan modelos como la RG36S y la RG36 Ultra.
+                  </p>
+                </section>
+
+                <section style="margin-bottom:28px;">
+                  <h2 style="font-size:24px; margin-bottom:10px;">
+                    Mejor relación precio calidad
+                  </h2>
+                  <p style="font-size:16px; color:#444;">
+                    Para la mayoría de las personas, la mejor compra suele estar en la gama media. Aquí encuentras un mejor equilibrio entre diseño, comodidad, rendimiento y valor. Si quieres una consola que se sienta más completa sin dar un salto tan alto de precio, modelos como la RG35XX Pro y la RG40XX H son excelentes opciones.
+                  </p>
+                </section>
+
+                <section style="margin-bottom:28px;">
+                  <h2 style="font-size:24px; margin-bottom:10px;">
+                    Consolas retro premium
+                  </h2>
+                  <p style="font-size:16px; color:#444;">
+                    Si tu prioridad es la mejor experiencia posible, entonces una consola premium es la mejor alternativa. En esta categoría entran modelos con mejor pantalla, más potencia y una experiencia más avanzada. La RG556 destaca para quienes buscan una consola retro portátil más seria y completa.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 style="font-size:24px; margin-bottom:10px;">
+                    Comprar consola retro portátil por precio
+                  </h2>
+                  <p style="font-size:16px; color:#444;">
+                    En {{ pa_brand_name }} puedes comparar distintas consolas retro portátiles según tu presupuesto y elegir la que mejor se adapta a tu estilo de juego. Ya sea que busques una opción económica, una compra equilibrada o una consola premium, aquí puedes encontrar modelos listos para usar, con despacho en Chile y pensados para una experiencia simple y entretenida.
+                  </p>
+                </section>
+
+              </div>
+
+            {% elsif collection.handle == 'consolas-retro-con-juegos-incluidos' %}
+              <div style="max-width:980px; margin:40px auto 0 auto; font-family:Arial, sans-serif; color:#111; line-height:1.7; padding:0 16px;">
+
+                <section style="margin-bottom:30px; text-align:center;">
+                  <h2 style="font-size:28px; margin-bottom:14px;">
+                    Consolas retro con juegos incluidos en Chile
+                  </h2>
+                  <p style="font-size:16px; color:#444; max-width:860px; margin:0 auto;">
+                    Si buscas una consola retro con juegos incluidos, esta colección reúne modelos listos para usar desde el primer minuto. Sin configuraciones complejas, sin instalaciones y con una experiencia plug & play ideal para revivir clásicos.
+                  </p>
+                </section>
+
+                <section style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-bottom:24px;">
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Listas para jugar
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Enciende la consola y empieza a jugar de inmediato, sin procesos técnicos ni configuraciones complicadas.
+                    </p>
+                  </div>
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Miles de clásicos
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Perfectas para quienes quieren revivir nostalgia con juegos clásicos en formato portátil.
+                    </p>
+                  </div>
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Excelente para regalo
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Muy buena opción para regalar, ya que la experiencia es simple y sorprende mucho al abrirla.
+                    </p>
+                  </div>
+
+                </section>
+
+                <section style="margin-bottom:24px;">
+                  <h2 style="font-size:24px; margin-bottom:10px;">
+                    Por qué elegir una consola con juegos incluidos
+                  </h2>
+                  <p style="font-size:16px; color:#444; margin-bottom:14px;">
+                    Una consola retro con juegos incluidos simplifica completamente la experiencia de compra. El usuario no necesita investigar cómo instalar juegos, qué emulador usar o cómo configurar tarjetas. Todo está pensado para una compra rápida y una satisfacción inmediata.
+                  </p>
+                  <p style="font-size:16px; color:#444; margin:0;">
+                    En {{ pa_brand_name }} esta collection está diseñada para usuarios que valoran la nostalgia, la comodidad y una compra sin fricción.
+                  </p>
+                </section>
+
+                <section style="background:#111; color:#fff; border-radius:18px; padding:22px 18px; text-align:center; margin-bottom:18px;">
+                  <div style="font-size:20px; font-weight:800; margin-bottom:8px;">
+                    ¿Quieres elegir por presupuesto?
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8; max-width:760px; margin:0 auto 14px auto;">
+                    Explora también las collections por precio o premium para encontrar la opción ideal.
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+                    <a href="{{ pa_budget_collection_url }}" style="display:inline-block; background:#fff; color:#111; text-decoration:none; padding:12px 16px; border-radius:999px; font-size:14px; font-weight:800;">Ver mejor precio</a>
+                    <a href="{{ pa_premium_collection_url }}" style="display:inline-block; background:transparent; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:14px; font-weight:800;">Ver premium</a>
+                    <a href="{{ pa_best_sellers_collection_url }}" style="display:inline-block; background:transparent; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:14px; font-weight:800;">Más vendidas</a>
+                  </div>
+                </section>
+
+              </div>
+
+            {% elsif collection.handle == 'consola-retro-barata-chile' %}
+              <div style="max-width:980px; margin:40px auto 0 auto; font-family:Arial, sans-serif; color:#111; line-height:1.7; padding:0 16px;">
+
+                <section style="margin-bottom:30px; text-align:center;">
+                  <h2 style="font-size:28px; margin-bottom:14px;">
+                    Mejor consola retro barata en Chile
+                  </h2>
+                  <p style="font-size:16px; color:#444; max-width:860px; margin:0 auto;">
+                    Si buscas una consola retro barata en Chile, lo importante no es solo pagar menos, sino elegir una opción que realmente entregue una buena experiencia. En esta colección encuentras modelos ideales para empezar, regalar o revivir clásicos sin gastar de más.
+                  </p>
+                </section>
+
+                <section style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-bottom:24px;">
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Precio accesible
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Son modelos pensados para quienes quieren entrar al mundo retro handheld sin partir con una inversión alta.
+                    </p>
+                  </div>
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Fáciles de usar
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      La mayoría de estas opciones destacan por una experiencia más simple, rápida y amigable para jugar desde el primer día.
+                    </p>
+                  </div>
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Buenas para regalo
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      También son una excelente opción para sorprender con nostalgia sin tener que subir demasiado el ticket.
+                    </p>
+                  </div>
+
+                </section>
+
+                <section style="margin-bottom:24px;">
+                  <h2 style="font-size:24px; margin-bottom:10px;">
+                    Qué revisar antes de comprar una consola retro barata
+                  </h2>
+                  <p style="font-size:16px; color:#444; margin-bottom:14px;">
+                    Una buena consola retro barata debe equilibrar precio, comodidad y facilidad de uso. No se trata solo de que sea económica, sino de que sirva bien para partidas casuales, juegos clásicos y una experiencia plug & play que no complique al usuario.
+                  </p>
+                  <p style="font-size:16px; color:#444; margin:0;">
+                    En {{ pa_brand_name }} puedes comparar opciones de entrada que funcionan muy bien para quienes están comenzando, para quienes buscan una compra más segura o para quienes quieren regalar una consola retro con buena percepción de valor.
+                  </p>
+                </section>
+
+                <section style="background:#111; color:#fff; border-radius:18px; padding:22px 18px; text-align:center; margin-bottom:18px;">
+                  <div style="font-size:20px; font-weight:800; margin-bottom:8px;">
+                    ¿Quieres comparar antes de decidir?
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8; max-width:760px; margin:0 auto 14px auto;">
+                    Revisa también la comparativa completa o mira las más vendidas si quieres irte por una opción más segura.
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+                    <a href="{{ pa_compare_page_url }}" style="display:inline-block; background:#fff; color:#111; text-decoration:none; padding:12px 16px; border-radius:999px; font-size:14px; font-weight:800;">Comparar modelos</a>
+                    <a href="{{ pa_best_sellers_collection_url }}" style="display:inline-block; background:transparent; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:14px; font-weight:800;">Ver más vendidas</a>
+                    <a href="{{ pa_premium_collection_url }}" style="display:inline-block; background:transparent; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:14px; font-weight:800;">Subir a premium</a>
+                  </div>
+                </section>
+
+              </div>
+
+            {% elsif collection.handle == 'consola-retro-premium-chile' %}
+              <div style="max-width:980px; margin:40px auto 0 auto; font-family:Arial, sans-serif; color:#111; line-height:1.7; padding:0 16px;">
+
+                <section style="margin-bottom:30px; text-align:center;">
+                  <h2 style="font-size:28px; margin-bottom:14px;">
+                    Mejor consola retro premium en Chile
+                  </h2>
+                  <p style="font-size:16px; color:#444; max-width:860px; margin:0 auto;">
+                    Si buscas una consola retro premium en Chile, aquí la clave no es solo subir de precio, sino encontrar un modelo que realmente entregue mejor experiencia. Esta colección reúne opciones con mejor pantalla, más potencia, mejor ergonomía y una sensación general más completa.
+                  </p>
+                </section>
+
+                <section style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-bottom:24px;">
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Mejor experiencia visual
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Las consolas premium suelen destacar por mejor pantalla, mejor formato y una sensación de uso más cómoda para sesiones largas.
+                    </p>
+                  </div>
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Más potencia
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Son modelos pensados para quienes buscan una experiencia más fluida, más sólida y con mejor rendimiento general.
+                    </p>
+                  </div>
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Mejor opción para subir de nivel
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      También funcionan muy bien para quienes ya saben que quieren algo mejor que una consola de entrada o media.
+                    </p>
+                  </div>
+
+                </section>
+
+                <section style="margin-bottom:24px;">
+                  <h2 style="font-size:24px; margin-bottom:10px;">
+                    Cuándo conviene elegir una consola retro premium
+                  </h2>
+                  <p style="font-size:16px; color:#444; margin-bottom:14px;">
+                    Una consola premium conviene cuando priorizas la calidad general de la experiencia: mejor pantalla, más potencia, mejor ergonomía y una compra que se sienta más completa desde el primer día. No siempre es necesaria para todos, pero sí marca diferencia si valoras comodidad, rendimiento y percepción de producto.
+                  </p>
+                  <p style="font-size:16px; color:#444; margin:0;">
+                    En {{ pa_brand_name }} puedes comparar modelos premium pensados para quienes quieren ir más allá de lo básico y elegir una opción con más valor percibido, mejor base para bundles y mayor potencial de ticket promedio.
+                  </p>
+                </section>
+
+                <section style="background:#111; color:#fff; border-radius:18px; padding:22px 18px; text-align:center; margin-bottom:18px;">
+                  <div style="font-size:20px; font-weight:800; margin-bottom:8px;">
+                    ¿Quieres validar si premium es para ti?
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8; max-width:760px; margin:0 auto 14px auto;">
+                    Compara modelos o revisa las más vendidas si quieres confirmar si realmente te conviene dar el salto.
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+                    <a href="{{ pa_compare_page_url }}" style="display:inline-block; background:#fff; color:#111; text-decoration:none; padding:12px 16px; border-radius:999px; font-size:14px; font-weight:800;">Comparar modelos</a>
+                    <a href="{{ pa_best_sellers_collection_url }}" style="display:inline-block; background:transparent; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:14px; font-weight:800;">Ver más vendidas</a>
+                    <a href="{{ pa_budget_collection_url }}" style="display:inline-block; background:transparent; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:14px; font-weight:800;">Ver mejor precio</a>
+                  </div>
+                </section>
+
+              </div>
+
+            {% elsif collection.handle == 'consola-retro-para-regalo' %}
+              <div style="max-width:980px; margin:40px auto 0 auto; font-family:Arial, sans-serif; color:#111; line-height:1.7; padding:0 16px;">
+
+                <section style="margin-bottom:30px; text-align:center;">
+                  <h2 style="font-size:28px; margin-bottom:14px;">
+                    La mejor consola retro para regalo en Chile 🎁
+                  </h2>
+                  <p style="font-size:16px; color:#444; max-width:860px; margin:0 auto;">
+                    Si buscas un regalo original, nostálgico y que realmente sorprenda, una consola retro portátil es una de las mejores opciones. Es perfecta para adultos que crecieron con PlayStation, Game Boy, PSP y clásicos de infancia.
+                  </p>
+                </section>
+
+                <section style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-bottom:24px;">
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Regalo con factor sorpresa
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Genera una reacción emocional inmediata porque conecta con recuerdos de infancia y nostalgia real.
+                    </p>
+                  </div>
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Perfecto para adultos 30+
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Excelente para cumpleaños, regalos de pareja, amigos gamers y Día del Padre.
+                    </p>
+                  </div>
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Regalo premium o económico
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Puedes elegir desde opciones accesibles hasta modelos premium según presupuesto.
+                    </p>
+                  </div>
+
+                </section>
+
+                <section style="margin-bottom:24px;">
+                  <h2 style="font-size:24px; margin-bottom:10px;">
+                    Qué consola regalar
+                  </h2>
+                  <p style="font-size:16px; color:#444; margin-bottom:14px;">
+                    Si buscas una opción económica, la RG36S y la RG35XX Pro son excelentes alternativas. Si quieres sorprender fuerte con una experiencia premium, la RG556 es ideal para maximizar percepción de valor.
+                  </p>
+                  <p style="font-size:16px; color:#444; margin:0;">
+                    Esta collection está pensada para quienes quieren comprar rápido sin entrar en comparaciones demasiado técnicas.
+                  </p>
+                </section>
+
+                <section style="background:#111; color:#fff; border-radius:18px; padding:22px 18px; text-align:center; margin-bottom:18px;">
+                  <div style="font-size:20px; font-weight:800; margin-bottom:8px;">
+                    🎁 ¿Buscas por presupuesto?
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8; max-width:760px; margin:0 auto 14px auto;">
+                    Revisa opciones económicas o premium según el tipo de regalo que quieras hacer.
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+                    <a href="{{ pa_budget_collection_url }}" style="display:inline-block; background:#fff; color:#111; text-decoration:none; padding:12px 16px; border-radius:999px; font-size:14px; font-weight:800;">Regalo económico</a>
+                    <a href="{{ pa_premium_collection_url }}" style="display:inline-block; background:transparent; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:14px; font-weight:800;">Regalo premium</a>
+                    <a href="{{ pa_best_sellers_collection_url }}" style="display:inline-block; background:transparent; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:14px; font-weight:800;">Más vendidas</a>
+                  </div>
+                </section>
+
+              </div>
+
+            {% elsif collection.handle == 'consola-retro-mas-vendida-chile' %}
+              <div style="max-width:980px; margin:40px auto 0 auto; font-family:Arial, sans-serif; color:#111; line-height:1.7; padding:0 16px;">
+
+                <section style="margin-bottom:30px; text-align:center;">
+                  <h2 style="font-size:28px; margin-bottom:14px;">
+                    Consolas retro más vendidas en Chile
+                  </h2>
+                  <p style="font-size:16px; color:#444; max-width:860px; margin:0 auto;">
+                    Si estás buscando las consolas retro más vendidas en Chile, esta colección te ayuda a partir por las opciones con mejor salida, mejor percepción y decisión de compra más simple. Es ideal para quienes quieren comprar con más confianza y reducir el riesgo de elegir mal.
+                  </p>
+                </section>
+
+                <section style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-bottom:24px;">
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Compra más segura
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Las consolas más vendidas suelen ser las que mejor equilibran precio, experiencia y facilidad de decisión para la mayoría de los usuarios.
+                    </p>
+                  </div>
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Buen equilibrio general
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Aquí aparecen modelos que destacan por combinar portabilidad, juegos incluidos, comodidad y valor percibido.
+                    </p>
+                  </div>
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Mejor punto de partida
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Si no sabes cuál elegir, empezar por las más vendidas suele ser la forma más rápida de acercarte a una buena decisión.
+                    </p>
+                  </div>
+
+                </section>
+
+                <section style="margin-bottom:24px;">
+                  <h2 style="font-size:24px; margin-bottom:10px;">
+                    Por qué conviene mirar primero las más vendidas
+                  </h2>
+                  <p style="font-size:16px; color:#444; margin-bottom:14px;">
+                    Cuando un usuario llega con dudas, las consolas retro más vendidas ayudan a simplificar la compra. No significa que sean automáticamente las mejores para todos, pero sí suelen ser las más consistentes en relación precio/experiencia y las más fáciles de recomendar a alguien que todavía está comparando.
+                  </p>
+                  <p style="font-size:16px; color:#444; margin:0;">
+                    En {{ pa_brand_name }} esta colección funciona como un atajo para quienes quieren una opción segura, una compra más rápida o una base desde la cual después comparar si conviene bajar a precio o subir a premium.
+                  </p>
+                </section>
+
+                <section style="background:#111; color:#fff; border-radius:18px; padding:22px 18px; text-align:center; margin-bottom:18px;">
+                  <div style="font-size:20px; font-weight:800; margin-bottom:8px;">
+                    ¿Quieres comparar antes de decidir?
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8; max-width:760px; margin:0 auto 14px auto;">
+                    Revisa la comparativa completa o explora las colecciones de mejor precio y premium para encontrar la opción más conveniente para ti.
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+                    <a href="{{ pa_compare_page_url }}" style="display:inline-block; background:#fff; color:#111; text-decoration:none; padding:12px 16px; border-radius:999px; font-size:14px; font-weight:800;">Comparar modelos</a>
+                    <a href="{{ pa_budget_collection_url }}" style="display:inline-block; background:transparent; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:14px; font-weight:800;">Ver mejor precio</a>
+                    <a href="{{ pa_premium_collection_url }}" style="display:inline-block; background:transparent; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:14px; font-weight:800;">Ver premium</a>
+                  </div>
+                </section>
+
+              </div>
+
+            {% elsif collection.handle == 'mejor-consola-retro-portatil-en-chile-2026' %}
+              <div style="max-width:980px; margin:40px auto 0 auto; font-family:Arial, sans-serif; color:#111; line-height:1.7; padding:0 16px;">
+
+                <section style="margin-bottom:30px; text-align:center;">
+                  <h2 style="font-size:28px; margin-bottom:14px;">
+                    Mejor consola retro portátil en Chile 2026
+                  </h2>
+                  <p style="font-size:16px; color:#444; max-width:860px; margin:0 auto;">
+                    Si estás buscando la mejor consola retro portátil en Chile, aquí puedes comparar opciones según precio, potencia, formato y tipo de jugador. No todas sirven para lo mismo: algunas son ideales para empezar, otras destacan por equilibrio y otras apuntan a una experiencia premium.
+                  </p>
+                </section>
+
+                <section style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-bottom:24px;">
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Para empezar gastando menos
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Si buscas una consola retro barata y funcional, los modelos de entrada son una excelente puerta al mundo retro handheld. Son ideales para nostalgia casual, regalos y primeras compras.
+                    </p>
+                  </div>
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Mejor equilibrio precio/calidad
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Para la mayoría de los usuarios, la mejor compra suele estar en la gama media: una combinación más completa entre comodidad, diseño, rendimiento y valor percibido.
+                    </p>
+                  </div>
+
+                  <div style="border:1px solid #e8e8e8; border-radius:16px; padding:18px; background:#fff;">
+                    <h3 style="font-size:20px; margin:0 0 10px 0;">
+                      Experiencia premium
+                    </h3>
+                    <p style="font-size:15px; color:#555; margin:0;">
+                      Si quieres una experiencia superior, conviene mirar las consolas premium. Aquí entran opciones con mejor pantalla, más potencia y mejor sensación general de producto.
+                    </p>
+                  </div>
+
+                </section>
+
+                <section style="margin-bottom:24px;">
+                  <h2 style="font-size:24px; margin-bottom:10px;">
+                    Cómo elegir la consola correcta
+                  </h2>
+                  <p style="font-size:16px; color:#444; margin-bottom:14px;">
+                    La mejor consola retro portátil no es necesariamente la más cara ni la más barata. La mejor para ti depende de lo que priorizas: precio, portabilidad, ergonomía, catálogo clásico, potencia o experiencia visual. Por eso esta colección funciona mejor como punto de partida para comparar antes de comprar.
+                  </p>
+                  <p style="font-size:16px; color:#444; margin:0;">
+                    En {{ pa_brand_name }} puedes revisar distintos modelos pensados para perfiles distintos: desde jugadores que solo quieren revivir clásicos, hasta quienes buscan una consola más seria para una experiencia premium.
+                  </p>
+                </section>
+
+                <section style="background:#111; color:#fff; border-radius:18px; padding:22px 18px; text-align:center; margin-bottom:18px;">
+                  <div style="font-size:20px; font-weight:800; margin-bottom:8px;">
+                    ¿Todavía no decides?
+                  </div>
+                  <div style="font-size:14px; color:#e8e8e8; max-width:760px; margin:0 auto 14px auto;">
+                    Revisa la comparativa completa o navega por colección según si buscas mejor precio, más vendidas o una experiencia premium.
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+                    <a href="{{ pa_compare_page_url }}" style="display:inline-block; background:#fff; color:#111; text-decoration:none; padding:12px 16px; border-radius:999px; font-size:14px; font-weight:800;">Comparar modelos</a>
+                    <a href="{{ pa_budget_collection_url }}" style="display:inline-block; background:transparent; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:14px; font-weight:800;">Ver mejor precio</a>
+                    <a href="{{ pa_premium_collection_url }}" style="display:inline-block; background:transparent; color:#fff; text-decoration:none; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.28); font-size:14px; font-weight:800;">Ver premium</a>
+                  </div>
+                </section>
+
+              </div>
+            {% endif %}
+
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endpaginate -%}
+
+  {% if section.settings.image_shape == 'arch' %}
+    {{ 'mask-arch.svg' | inline_asset_content }}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-collection-product-grid.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 36,
+      "step": 4,
+      "default": 16,
+      "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.main-collection-product-grid.settings.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "2",
+      "label": "t:sections.main-collection-product-grid.settings.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.main-collection-product-grid.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.main-collection-product-grid.settings.columns_mobile.options__2.label"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__3.content"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.main-collection-product-grid.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.main-collection-product-grid.settings.image_ratio.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.all.image_shape.options__1.label"
+        },
+        {
+          "value": "arch",
+          "label": "t:sections.all.image_shape.options__2.label"
+        },
+        {
+          "value": "blob",
+          "label": "t:sections.all.image_shape.options__3.label"
+        },
+        {
+          "value": "chevronleft",
+          "label": "t:sections.all.image_shape.options__4.label"
+        },
+        {
+          "value": "chevronright",
+          "label": "t:sections.all.image_shape.options__5.label"
+        },
+        {
+          "value": "diamond",
+          "label": "t:sections.all.image_shape.options__6.label"
+        },
+        {
+          "value": "parallelogram",
+          "label": "t:sections.all.image_shape.options__7.label"
+        },
+        {
+          "value": "round",
+          "label": "t:sections.all.image_shape.options__8.label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.all.image_shape.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "t:sections.main-collection-product-grid.settings.show_rating.label",
+      "info": "t:sections.main-collection-product-grid.settings.show_rating.info"
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "default": "none",
+      "label": "t:sections.main-collection-product-grid.settings.quick_add.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_1"
+        },
+        {
+          "value": "standard",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_2"
+        },
+        {
+          "value": "bulk",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_3"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
+      "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__1.label"
+        },
+        {
+          "value": "vertical",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__3.label"
+        }
+      ],
+      "default": "horizontal",
+      "label": "t:sections.main-collection-product-grid.settings.filter_type.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}
+
+

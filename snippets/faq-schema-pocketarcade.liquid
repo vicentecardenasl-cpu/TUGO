@@ -1,0 +1,49 @@
+{% if show_faq_schema %}
+  {% assign has_existing_faq_schema = false %}
+  {% if existing_markup and existing_markup contains '"@type":"FAQPage"' %}
+    {% assign has_existing_faq_schema = true %}
+  {% endif %}
+  {% if existing_markup and existing_markup contains '"@type": "FAQPage"' %}
+    {% assign has_existing_faq_schema = true %}
+  {% endif %}
+  {% unless has_existing_faq_schema %}
+    <script type="application/ld+json">
+      {
+        "@context":"https://schema.org",
+        "@type":"FAQPage",
+        "mainEntity":[
+          {
+            "@type":"Question",
+            "name":"¿Cuál es la mejor consola retro portátil en Chile?",
+            "acceptedAnswer":{"@type":"Answer","text":"La RG36 Ultra es la recomendación principal de PocketArcade por su equilibrio entre precio, experiencia y facilidad de uso."}
+          },
+          {
+            "@type":"Question",
+            "name":"¿Por qué recomendamos la RG36 Ultra?",
+            "acceptedAnswer":{"@type":"Answer","text":"Porque entrega una experiencia completa para la mayoría de usuarios y mantiene excelente relación precio/valor en Chile."}
+          },
+          {
+            "@type":"Question",
+            "name":"¿La RG36 Ultra sirve para regalar?",
+            "acceptedAnswer":{"@type":"Answer","text":"Sí. Es una de las opciones más recomendadas para regalo por su facilidad de uso y experiencia retro lista para jugar."}
+          },
+          {
+            "@type":"Question",
+            "name":"¿Qué juegos puede correr?",
+            "acceptedAnswer":{"@type":"Answer","text":"Depende de cada configuración y versión, pero está pensada para emulación retro y uso portátil con gran compatibilidad."}
+          },
+          {
+            "@type":"Question",
+            "name":"¿PocketArcade realiza envíos a Chile?",
+            "acceptedAnswer":{"@type":"Answer","text":"Sí. PocketArcade realiza envíos dentro de Chile con seguimiento."}
+          },
+          {
+            "@type":"Question",
+            "name":"¿Cuál consola retro portátil conviene comprar primero?",
+            "acceptedAnswer":{"@type":"Answer","text":"Si buscas una compra segura para empezar fuerte, la RG36 Ultra es la primera recomendación de PocketArcade."}
+          }
+        ]
+      }
+    </script>
+  {% endunless %}
+{% endif %}

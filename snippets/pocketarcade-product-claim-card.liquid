@@ -1,0 +1,23 @@
+﻿{% capture pa_product_config %}
+  {% render 'pocketarcade-product-config', product: product %}
+{% endcapture %}
+{% assign pa_product_config = pa_product_config | strip | split: '|||' %}
+{% assign pa_claim_title = pa_product_config[0] %}
+{% assign pa_claim_line_1 = pa_product_config[1] %}
+{% assign pa_claim_line_2 = pa_product_config[2] %}
+{% assign pa_claim_line_3 = pa_product_config[3] %}
+{% assign pa_claim_badge = pa_product_config[4] %}
+
+<div class="pa-pdp-block pa-pdp-card pa-pdp-claim-card">
+  <div class="pa-pdp-claim-title">
+    {{ pa_claim_title }}
+  </div>
+  <div class="pa-pdp-claim-lines">
+    <div>{{ pa_claim_line_1 }}</div>
+    <div>{{ pa_claim_line_2 }}</div>
+    <div>{{ pa_claim_line_3 }}</div>
+  </div>
+  <div class="pa-pdp-badge-warm">
+    {{ pa_claim_badge }}
+  </div>
+</div>

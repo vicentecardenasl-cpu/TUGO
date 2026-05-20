@@ -1,0 +1,47 @@
+﻿{% if memory_product and memory_product.first_available_variant %}
+  {% capture pa_product_config %}
+    {% render 'pocketarcade-product-config', product: product %}
+  {% endcapture %}
+  {% assign pa_product_config = pa_product_config | strip | split: '|||' %}
+  {% assign pa_memory_upsell_text = pa_product_config[7] %}
+
+  <div class="pa-pdp-upsell-card">
+    {% if memory_product.featured_image %}
+      <img
+        src="{{ memory_product.featured_image | image_url: width: 140 }}"
+        alt="{{ memory_product.title | escape }}"
+        width="72"
+        height="72"
+        loading="lazy"
+        class="pa-pdp-upsell-card__image"
+      >
+    {% endif %}
+
+    <div class="pa-pdp-upsell-card__body">
+      <div class="pa-pdp-upsell-card__header">
+        <div class="pa-pdp-upsell-card__title">
+          {{ memory_product.title }}
+        </div>
+        <span class="pa-pdp-upsell-badge pa-pdp-upsell-badge--upgrade">
+          Upgrade
+        </span>
+      </div>
+
+      <div class="pa-pdp-upsell-card__text">
+        {{ pa_memory_upsell_text }}
+      </div>
+
+      <div class="pa-pdp-upsell-price-current pa-pdp-upsell-price-current--single">
+        {{ memory_product.price | money }}
+      </div>
+
+      <button
+        type="button"
+        class="pa-upsell-single-btn pa-pdp-upsell-button"
+        data-variant-id="{{ memory_product.first_available_variant.id }}"
+      >
+        Agregar upgrade
+      </button>
+    </div>
+  </div>
+{% endif %}

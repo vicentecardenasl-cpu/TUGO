@@ -1,0 +1,30 @@
+﻿{% liquid
+  capture pa_brand_config_raw
+    render 'pocketarcade-brand-config'
+  endcapture
+  assign pa_brand_config = pa_brand_config_raw | strip | split: '|||'
+%}
+<div class="pa-pdp-trust-wrap">
+  <div class="pa-pdp-chip-row">
+    <span class="pa-pdp-chip">{{ pa_brand_config[0] }} {{ pa_brand_config[1] }}</span>
+    <span class="pa-pdp-chip">{{ pa_brand_config[2] }} {{ pa_brand_config[3] }}</span>
+    <span class="pa-pdp-chip">{{ pa_brand_config[4] }} {{ pa_brand_config[5] }}</span>
+  </div>
+
+  <div class="pa-pdp-card pa-pdp-trust-card">
+    <div class="pa-pdp-card-subtitle">
+      {{ pa_brand_config[6] }}
+    </div>
+    <div class="pa-pdp-card-text">
+      {{ pa_brand_config[7] }}
+    </div>
+  </div>
+</div>
+
+<div class="pa-pdp-block pa-pdp-benefits-card">
+  <div class="pa-pdp-benefits-grid">
+    <div class="pa-pdp-benefit-item">{{ pa_brand_config[8] }} <strong>{{ pa_brand_config[9] }}</strong></div>
+    <div class="pa-pdp-benefit-item">{{ pa_brand_config[10] }} <strong>{{ pa_brand_config[11] }}</strong></div>
+    <div class="pa-pdp-benefit-item">{{ pa_brand_config[12] }} <strong>{{ pa_brand_config[13] }}</strong></div>
+  </div>
+</div>

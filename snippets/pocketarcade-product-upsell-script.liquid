@@ -1,0 +1,48 @@
+<script>
+  if (!window.paUpsellClickBound) {
+    window.paUpsellClickBound = true;
+
+    document.addEventListener('click', async function(e) {
+      const btn = e.target.closest('.pa-upsell-single-btn');
+      if (!btn || btn.disabled) return;
+
+      e.preventDefault();
+
+      const variantId = Number(btn.getAttribute('data-variant-id'));
+      if (!variantId) return;
+
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Agregando...';
+
+      try {
+        const response = await fetch('/cart/add.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            id: variantId,
+            quantity: 1
+          })
+        });
+
+        if (!response.ok) throw new Error('No se pudo agregar el upsell');
+
+        btn.textContent = 'Agregado ✓';
+
+        setTimeout(() => {
+          window.location.reload();
+        }, 500);
+      } catch (error) {
+        console.error(error);
+        btn.disabled = false;
+        btn.textContent = 'Error';
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 1200);
+      }
+    });
+  }
+</script>

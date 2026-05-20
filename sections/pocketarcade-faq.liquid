@@ -1,0 +1,44 @@
+<section class="page-width section-{{ section.id }}-padding">
+  <div style="max-width:1000px;margin:0 auto;padding:20px;border:1px solid #e8e8e8;border-radius:16px;background:#fff;">
+    <h2 style="margin:0 0 12px;font-size:26px;color:#111;">Preguntas frecuentes PocketArcade</h2>
+    <div class="rte" style="display:grid;gap:10px;">
+      <details><summary><strong>¿Cuál es la mejor consola retro portátil en Chile?</strong></summary><p>La recomendación principal es <a href="/products/consola-retro-portatil-rg36-ultra">RG36 Ultra</a> por su equilibrio entre precio y experiencia.</p></details>
+      <details><summary><strong>¿Por qué recomendamos la RG36 Ultra?</strong></summary><p>Porque ofrece una compra segura para la mayoría de usuarios. Puedes verla aquí: <a href="/products/consola-retro-portatil-rg36-ultra">RG36 Ultra</a>.</p></details>
+      <details><summary><strong>¿La RG36 Ultra sirve para regalar?</strong></summary><p>Sí, es una opción muy elegida para regalo. Revisa <a href="/products/consola-retro-portatil-rg36-ultra">RG36 Ultra</a>.</p></details>
+      <details><summary><strong>¿Qué juegos puede correr?</strong></summary><p>Está diseñada para emulación retro portátil. Más info en <a href="/products/consola-retro-portatil-rg36-ultra">RG36 Ultra</a>.</p></details>
+      <details><summary><strong>¿PocketArcade realiza envíos a Chile?</strong></summary><p>Sí, realizamos envíos a Chile con seguimiento. Revisa <a href="/products/consola-retro-portatil-rg36-ultra">RG36 Ultra</a>.</p></details>
+      <details><summary><strong>¿Cuál consola retro portátil conviene comprar primero?</strong></summary><p>Para la mayoría, la primera recomendación es <a href="/products/consola-retro-portatil-rg36-ultra">RG36 Ultra</a>.</p></details>
+    </div>
+    {% render 'seo-internal-links-pocketarcade' %}
+  </div>
+  {% if section.settings.enable_faq_schema %}
+    {% render 'faq-schema-pocketarcade', show_faq_schema: true, existing_markup: content_for_header %}
+  {% endif %}
+</section>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "PocketArcade FAQ",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "checkbox", "id": "enable_faq_schema", "label": "Enable FAQ schema", "default": false },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 20 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 36 }
+  ],
+  "presets": [{ "name": "PocketArcade FAQ" }]
+}
+{% endschema %}

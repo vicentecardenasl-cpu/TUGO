@@ -1,0 +1,129 @@
+<section style="padding: {{ section.settings.padding_top }}px 16px {{ section.settings.padding_bottom }}px; background: #ffffff; border-top: 1px solid #eee;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div style="text-align:center; margin-bottom:22px;">
+      {% if section.settings.heading != blank %}
+        <h2 style="margin:0 0 8px; font-size:28px; font-weight:800; color:#111;">
+          {{ section.settings.heading }}
+        </h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <p style="margin:0; font-size:14px; color:#666;">
+          {{ section.settings.text }}
+        </p>
+      {% endif %}
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      {% for block in section.blocks %}
+        <details style="border:1px solid #e8e8e8; border-radius:14px; padding:16px; background:#fff;" {{ block.shopify_attributes }}>
+          {% if block.settings.question != blank %}
+            <summary style="cursor:pointer; font-size:15px; font-weight:800; color:#111;">
+              {{ block.settings.question }}
+            </summary>
+          {% endif %}
+          {% if block.settings.answer != blank %}
+            <div style="margin-top:10px; font-size:14px; color:#666; line-height:1.6;">
+              {{ block.settings.answer }}
+            </div>
+          {% endif %}
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PA Home FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Preguntas frecuentes 🎮"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto",
+      "default": "Todo lo que necesitas saber antes de comprar tu consola retro."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding superior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding inferior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "Pregunta",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Pregunta",
+          "default": "¿Hacen envíos a todo Chile?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Respuesta",
+          "default": "Sí, realizamos envíos a todo Chile con seguimiento para que puedas revisar el estado de tu pedido."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PA Home FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "🚚 ¿Hacen envíos a todo Chile?",
+            "answer": "Sí, realizamos envíos a todo Chile con seguimiento para que puedas revisar el estado de tu pedido."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "🎮 ¿Las consolas vienen con juegos?",
+            "answer": "Sí, nuestras consolas incluyen miles de juegos retro listos para jugar desde el primer momento."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "🛡️ ¿Tienen garantía?",
+            "answer": "Sí, ofrecemos garantía por fallas de fábrica para que compres con total tranquilidad."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "⭐ ¿Cuál consola recomiendan?",
+            "answer": "La RG36 Ultra es actualmente nuestra más vendida por su equilibrio entre precio, rendimiento y facilidad de uso."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

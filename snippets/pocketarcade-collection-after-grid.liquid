@@ -1,0 +1,378 @@
+﻿{% liquid
+  assign pa_cro_title = '¿Aún no sabes cuál consola elegir?'
+  assign pa_cro_text = 'Compara opciones según precio, potencia, tipo de jugador y nivel de experiencia. Además, compra con confianza: envío a todo Chile, pago seguro y garantía por fallas.'
+  assign pa_main_cta_text = 'Ver comparativa completa'
+  assign pa_main_cta_url = '/pages/comparar-consolas-retro'
+  assign pa_secondary_cta_text = 'Ver colección premium'
+  assign pa_secondary_cta_url = '/collections/consola-retro-premium-chile'
+
+  assign pa_faq_title = 'Preguntas frecuentes antes de comprar'
+  assign pa_faq_intro = 'Resuelve las dudas más comunes sobre estas consolas retro portátiles antes de elegir tu modelo.'
+
+  assign pa_q1 = '¿Las consolas vienen con juegos incluidos?'
+  assign pa_a1 = 'Sí. Los modelos PocketArcade están pensados para ofrecer una experiencia lista para jugar, con juegos incluidos según la versión y tarjeta disponible.'
+  assign pa_q2 = '¿Necesito internet para jugar?'
+  assign pa_a2 = 'No. La gracia de una consola retro portátil es que puedes jugar sin internet, sin descargar nada y sin depender de suscripciones.'
+  assign pa_q3 = '¿Cuál conviene si quiero empezar con una opción más económica?'
+  assign pa_a3 = 'Si buscas precio y entrada al mundo retro handheld, normalmente conviene mirar las opciones más baratas o más vendidas según tu presupuesto.'
+  assign pa_q4 = '¿Cuál conviene si quiero una experiencia más premium?'
+  assign pa_a4 = 'Si priorizas mejor pantalla, mejor potencia y una experiencia más fluida, te conviene revisar la colección premium o la comparativa completa.'
+  assign pa_q5 = '¿Hacen envíos a todo Chile?'
+  assign pa_a5 = 'Sí. PocketArcade vende online con envíos a todo Chile, para que puedas comprar desde cualquier región con seguimiento de pedido.'
+  assign pa_q6 = '¿Cuánto demora en llegar mi pedido?'
+  assign pa_a6 = 'El tiempo estimado actual es de 7 a 14 días hábiles, dependiendo del destino y la operación logística.'
+
+  assign pa_bottom_cta_text = 'Ver comparativa completa'
+  assign pa_bottom_cta_url = '/pages/comparar-consolas-retro'
+
+  assign pa_rel_title = 'Sigue explorando según lo que buscas'
+  assign pa_rel_text = 'Elige la colección que mejor encaje con tu presupuesto, nivel de exigencia o tipo de compra.'
+
+  assign pa_card_1_title = 'Mejor precio'
+  assign pa_card_1_text = 'Opciones para empezar bien sin gastar de más.'
+  assign pa_card_1_url = '/collections/consola-retro-barata-chile'
+  assign pa_card_1_cta = 'Ver colección'
+
+  assign pa_card_2_title = 'Más vendidas'
+  assign pa_card_2_text = 'Los modelos más elegidos por clientes en Chile.'
+  assign pa_card_2_url = '/collections/consola-retro-mas-vendida-chile'
+  assign pa_card_2_cta = 'Ver más vendidas'
+
+  assign pa_card_3_title = 'Premium'
+  assign pa_card_3_text = 'Más potencia, mejor pantalla y experiencia superior.'
+  assign pa_card_3_url = '/collections/consola-retro-premium-chile'
+  assign pa_card_3_cta = 'Ver premium'
+
+  assign pa_card_4_title = 'Comparar modelos'
+  assign pa_card_4_text = 'Descubre cuál consola te conviene según tu perfil.'
+  assign pa_card_4_url = '/pages/comparar-consolas-retro'
+  assign pa_card_4_cta = 'Ver comparativa'
+
+  assign pa_show_block = false
+
+  if collection.handle == 'consola-retro-barata-chile'
+    assign pa_show_block = true
+    assign pa_cro_title = '¿Buscas la mejor consola retro barata en Chile?'
+    assign pa_cro_text = 'Si quieres pagar menos pero comprar bien, compara las opciones más convenientes para empezar, con juegos incluidos, envío a todo Chile y compra segura.'
+    assign pa_main_cta_text = 'Ver mejor consola por precio'
+    assign pa_main_cta_url = '/collections/mejor-consola-retro-portatil-en-chile-2026'
+    assign pa_secondary_cta_text = 'Ver más vendidas'
+    assign pa_secondary_cta_url = '/collections/consola-retro-mas-vendida-chile'
+
+    assign pa_faq_title = 'Preguntas frecuentes sobre consolas retro baratas'
+    assign pa_faq_intro = 'Si quieres comprar bien sin gastar de más, estas son las preguntas clave antes de elegir.'
+    assign pa_q3 = '¿Se puede comprar una buena consola retro barata?'
+    assign pa_a3 = 'Sí. Hay modelos muy convenientes para empezar, especialmente si priorizas precio, portabilidad y juegos clásicos.'
+    assign pa_q4 = '¿Qué debo revisar antes de elegir la más barata?'
+    assign pa_a4 = 'Conviene comparar pantalla, comodidad, catálogo incluido y relación precio/beneficio antes de decidir.'
+    assign pa_bottom_cta_text = 'Ver mejores por precio'
+    assign pa_bottom_cta_url = '/collections/mejor-consola-retro-portatil-en-chile-2026'
+
+    assign pa_rel_title = '¿Quieres comparar antes de decidir?'
+    assign pa_rel_text = 'Si llegaste por precio, también puede convenirte revisar los modelos más vendidos o subir a una opción con mejor experiencia.'
+    assign pa_card_1_title = 'Más vendidas'
+    assign pa_card_1_text = 'Las opciones más seguras para comprar bien.'
+    assign pa_card_1_url = '/collections/consola-retro-mas-vendida-chile'
+    assign pa_card_1_cta = 'Ver más vendidas'
+    assign pa_card_2_title = 'Premium'
+    assign pa_card_2_text = 'Si quieres subir de nivel en potencia y pantalla.'
+    assign pa_card_2_url = '/collections/consola-retro-premium-chile'
+    assign pa_card_2_cta = 'Ver premium'
+    assign pa_card_3_title = 'Guía principal'
+    assign pa_card_3_text = 'Mira la selección general de mejores opciones.'
+    assign pa_card_3_url = '/collections/mejor-consola-retro-portatil-en-chile-2026'
+    assign pa_card_3_cta = 'Ver guía'
+    assign pa_card_4_title = 'Comparativa'
+    assign pa_card_4_text = 'Compara antes de comprar la más conveniente.'
+    assign pa_card_4_url = '/pages/comparar-consolas-retro'
+    assign pa_card_4_cta = 'Comparar'
+
+  elsif collection.handle == 'consola-retro-premium-chile'
+    assign pa_show_block = true
+    assign pa_cro_title = '¿Quieres una experiencia más premium?'
+    assign pa_cro_text = 'Aquí están las consolas con mejor pantalla, más potencia y mejor experiencia general para quienes quieren subir de nivel en retro handheld.'
+    assign pa_main_cta_text = 'Comparar modelos premium'
+    assign pa_main_cta_url = '/pages/comparar-consolas-retro'
+    assign pa_secondary_cta_text = 'Ver la guía principal'
+    assign pa_secondary_cta_url = '/collections/mejor-consola-retro-portatil-en-chile-2026'
+
+    assign pa_faq_title = 'Preguntas frecuentes sobre consolas retro premium'
+    assign pa_faq_intro = 'Si estás evaluando subir de nivel, aquí tienes las dudas más comunes antes de elegir una consola premium.'
+    assign pa_q3 = '¿Vale la pena pagar más por una consola premium?'
+    assign pa_a3 = 'Sí, si valoras mejor pantalla, más potencia, mejor ergonomía y una experiencia más sólida en sistemas exigentes.'
+    assign pa_q4 = '¿Qué tipo de jugador debería elegir una consola premium?'
+    assign pa_a4 = 'Quien busca una experiencia más completa, mejor calidad visual, mejor rendimiento y una compra más a largo plazo.'
+    assign pa_bottom_cta_text = 'Ver modelos premium'
+    assign pa_bottom_cta_url = '/collections/consola-retro-premium-chile'
+
+    assign pa_rel_title = '¿Quieres validar si premium es para ti?'
+    assign pa_rel_text = 'Antes de comprar una consola más avanzada, revisa también las más vendidas y la comparativa para confirmar tu elección.'
+    assign pa_card_1_title = 'Comparativa completa'
+    assign pa_card_1_text = 'Compara potencia, pantalla y tipo de jugador.'
+    assign pa_card_1_url = '/pages/comparar-consolas-retro'
+    assign pa_card_1_cta = 'Ver comparativa'
+    assign pa_card_2_title = 'Más vendidas'
+    assign pa_card_2_text = 'Modelos muy elegidos por relación precio/calidad.'
+    assign pa_card_2_url = '/collections/consola-retro-mas-vendida-chile'
+    assign pa_card_2_cta = 'Ver más vendidas'
+    assign pa_card_3_title = 'Por precio'
+    assign pa_card_3_text = 'Alternativas más económicas para empezar.'
+    assign pa_card_3_url = '/collections/consola-retro-barata-chile'
+    assign pa_card_3_cta = 'Ver precios'
+    assign pa_card_4_title = 'Guía principal'
+    assign pa_card_4_text = 'Mira la selección general PocketArcade.'
+    assign pa_card_4_url = '/collections/mejor-consola-retro-portatil-en-chile-2026'
+    assign pa_card_4_cta = 'Ver guía'
+
+  elsif collection.handle == 'consola-retro-mas-vendida-chile'
+    assign pa_show_block = true
+    assign pa_cro_title = 'Las consolas más vendidas tienen una razón'
+    assign pa_cro_text = 'Si quieres ir a la segura, revisa los modelos más elegidos por clientes en Chile y compara cuál te conviene más según presupuesto y uso.'
+    assign pa_main_cta_text = 'Comparar las más recomendadas'
+    assign pa_main_cta_url = '/pages/comparar-consolas-retro'
+    assign pa_secondary_cta_text = 'Ver opción premium'
+    assign pa_secondary_cta_url = '/collections/consola-retro-premium-chile'
+
+    assign pa_faq_title = 'Preguntas frecuentes sobre las más vendidas'
+    assign pa_faq_intro = 'Si quieres irte por una opción segura, revisa estas dudas frecuentes antes de elegir entre los modelos más pedidos.'
+    assign pa_q3 = '¿Por qué estas son las consolas más vendidas?'
+    assign pa_a3 = 'Porque suelen equilibrar bien precio, experiencia, portabilidad y facilidad de compra para la mayoría de los usuarios.'
+    assign pa_q4 = '¿Conviene elegir una de las más vendidas?'
+    assign pa_a4 = 'Sí, especialmente si quieres reducir el riesgo de comprar un modelo que no encaje con lo que buscas.'
+    assign pa_bottom_cta_text = 'Ver más vendidas'
+    assign pa_bottom_cta_url = '/collections/consola-retro-mas-vendida-chile'
+
+    assign pa_rel_title = 'Las más vendidas no son la única opción'
+    assign pa_rel_text = 'Si ya viste los modelos más elegidos, ahora puedes compararlos, bajar precio o subir a premium.'
+    assign pa_card_1_title = 'Comparativa completa'
+    assign pa_card_1_text = 'Elige mejor según presupuesto y potencia.'
+    assign pa_card_1_url = '/pages/comparar-consolas-retro'
+    assign pa_card_1_cta = 'Comparar'
+    assign pa_card_2_title = 'Mejor precio'
+    assign pa_card_2_text = 'Opciones más accesibles para comenzar.'
+    assign pa_card_2_url = '/collections/consola-retro-barata-chile'
+    assign pa_card_2_cta = 'Ver precio'
+    assign pa_card_3_title = 'Premium'
+    assign pa_card_3_text = 'Sube de nivel con mejor experiencia general.'
+    assign pa_card_3_url = '/collections/consola-retro-premium-chile'
+    assign pa_card_3_cta = 'Ver premium'
+    assign pa_card_4_title = 'Guía principal'
+    assign pa_card_4_text = 'Revisa las mejores consolas PocketArcade.'
+    assign pa_card_4_url = '/collections/mejor-consola-retro-portatil-en-chile-2026'
+    assign pa_card_4_cta = 'Ver guía'
+
+  elsif collection.handle == 'consola-retro-envio-a-todo-chile'
+    assign pa_show_block = true
+    assign pa_cro_title = 'Compra con despacho seguro a todo Chile'
+    assign pa_cro_text = 'Todos los modelos están pensados para que compres online con mayor tranquilidad: seguimiento, pago seguro y soporte post compra.'
+    assign pa_main_cta_text = 'Ver mejores consolas 2026'
+    assign pa_main_cta_url = '/collections/mejor-consola-retro-portatil-en-chile-2026'
+    assign pa_secondary_cta_text = 'Ver más vendidas'
+    assign pa_secondary_cta_url = '/collections/consola-retro-mas-vendida-chile'
+
+  elsif collection.handle == 'mejor-consola-retro-portatil-en-chile-2026'
+    assign pa_show_block = true
+    assign pa_cro_title = 'Elige mejor y evita comprar la consola equivocada'
+    assign pa_cro_text = 'No todas las consolas son para el mismo tipo de jugador. Usa la comparativa, explora por perfil y revisa qué opción te conviene según precio, potencia y experiencia.'
+    assign pa_main_cta_text = 'Comparar modelos ahora'
+    assign pa_main_cta_url = '/pages/comparar-consolas-retro'
+    assign pa_secondary_cta_text = 'Ver premium'
+    assign pa_secondary_cta_url = '/collections/consola-retro-premium-chile'
+
+    assign pa_rel_title = 'Explora según tu intención de compra'
+    assign pa_rel_text = 'Navega por colección según si buscas precio, modelos populares, experiencia premium o comparativa completa.'
+  endif
+%}
+
+{% if pa_show_block %}
+  <div class="pa-collection-after-grid">
+    <section class="pa-cro-post-grid">
+      <div class="pa-wrap">
+        <div class="pa-panel">
+          <div class="pa-center pa-max-850">
+            <h2>{{ pa_cro_title }}</h2>
+            <p>{{ pa_cro_text }}</p>
+          </div>
+
+          <div class="pa-trust-grid">
+            <div class="pa-trust-item">
+              <div class="pa-icon">🚚</div>
+              <div class="pa-trust-title">Envíos a todo Chile</div>
+              <div class="pa-trust-text">Despacho y seguimiento de tu pedido.</div>
+            </div>
+            <div class="pa-trust-item">
+              <div class="pa-icon">🔒</div>
+              <div class="pa-trust-title">Pago 100% seguro</div>
+              <div class="pa-trust-text">Compra protegida con medios de pago confiables.</div>
+            </div>
+            <div class="pa-trust-item">
+              <div class="pa-icon">🛡️</div>
+              <div class="pa-trust-title">Garantía por fallas</div>
+              <div class="pa-trust-text">Mayor tranquilidad al comprar online.</div>
+            </div>
+            <div class="pa-trust-item">
+              <div class="pa-icon">⏱️</div>
+              <div class="pa-trust-title">7 a 14 días hábiles</div>
+              <div class="pa-trust-text">Tiempo estimado de entrega PocketArcade.</div>
+            </div>
+          </div>
+
+          <div class="pa-cta-grid">
+            <div class="pa-dark-card">
+              <div class="pa-label">Comparativa rápida</div>
+              <h3>Compara antes de comprar y elige mejor</h3>
+              <p>Lleva al usuario a la mejor decisión según presupuesto, potencia y perfil. Menos dudas, más clic al producto correcto.</p>
+              <a href="{{ pa_main_cta_url }}" class="pa-btn pa-btn-light">{{ pa_main_cta_text }}</a>
+            </div>
+
+            <div class="pa-warm-card">
+              <div class="pa-label pa-label-warm">Upgrade / AOV</div>
+              <h3>¿Quieres una opción más premium?</h3>
+              <p>Empuja al usuario que ya mostró interés hacia una colección de mayor ticket con mejor pantalla, más potencia y experiencia superior.</p>
+              <a href="{{ pa_secondary_cta_url }}" class="pa-btn pa-btn-dark">{{ pa_secondary_cta_text }}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pa-faq-block">
+      <div class="pa-wrap">
+        <div class="pa-panel pa-panel-white">
+          <div class="pa-center pa-max-820">
+            <h2>{{ pa_faq_title }}</h2>
+            <p>{{ pa_faq_intro }}</p>
+          </div>
+
+          <div class="pa-faq-grid">
+            <details class="pa-faq-item"><summary>{{ pa_q1 }}</summary><div class="pa-faq-answer">{{ pa_a1 }}</div></details>
+            <details class="pa-faq-item"><summary>{{ pa_q2 }}</summary><div class="pa-faq-answer">{{ pa_a2 }}</div></details>
+            <details class="pa-faq-item"><summary>{{ pa_q3 }}</summary><div class="pa-faq-answer">{{ pa_a3 }}</div></details>
+            <details class="pa-faq-item"><summary>{{ pa_q4 }}</summary><div class="pa-faq-answer">{{ pa_a4 }}</div></details>
+            <details class="pa-faq-item"><summary>{{ pa_q5 }}</summary><div class="pa-faq-answer">{{ pa_a5 }}</div></details>
+            <details class="pa-faq-item"><summary>{{ pa_q6 }}</summary><div class="pa-faq-answer">{{ pa_a6 }}</div></details>
+          </div>
+
+          <div class="pa-bottom-cta">
+            <div class="pa-bottom-text">¿Todavía comparando opciones? Ve la guía completa y elige según presupuesto, potencia y tipo de jugador.</div>
+            <a href="{{ pa_bottom_cta_url }}" class="pa-btn pa-btn-dark">{{ pa_bottom_cta_text }}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pa-related-block">
+      <div class="pa-wrap">
+        <div class="pa-center pa-max-820 pa-related-head">
+          <h2>{{ pa_rel_title }}</h2>
+          <p>{{ pa_rel_text }}</p>
+        </div>
+
+        <div class="pa-related-grid">
+          <a href="{{ pa_card_1_url }}" class="pa-related-card">
+            <div class="pa-card-icon">💸</div>
+            <h3>{{ pa_card_1_title }}</h3>
+            <p>{{ pa_card_1_text }}</p>
+            <span>{{ pa_card_1_cta }} →</span>
+          </a>
+
+          <a href="{{ pa_card_2_url }}" class="pa-related-card">
+            <div class="pa-card-icon">🔥</div>
+            <h3>{{ pa_card_2_title }}</h3>
+            <p>{{ pa_card_2_text }}</p>
+            <span>{{ pa_card_2_cta }} →</span>
+          </a>
+
+          <a href="{{ pa_card_3_url }}" class="pa-related-card pa-related-card-warm">
+            <div class="pa-card-icon">🚀</div>
+            <h3>{{ pa_card_3_title }}</h3>
+            <p>{{ pa_card_3_text }}</p>
+            <span>{{ pa_card_3_cta }} →</span>
+          </a>
+
+          <a href="{{ pa_card_4_url }}" class="pa-related-card pa-related-card-dark">
+            <div class="pa-card-icon">🎮</div>
+            <h3>{{ pa_card_4_title }}</h3>
+            <p>{{ pa_card_4_text }}</p>
+            <span>{{ pa_card_4_cta }} →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <style>
+    .pa-collection-after-grid{margin:36px 0 22px}
+    .pa-wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+    .pa-panel{border:1px solid #e7e7e7;background:#fafafa;border-radius:18px;padding:22px 18px 20px}
+    .pa-panel-white{background:#fff;border:1px solid #e8e8e8}
+    .pa-center{text-align:center}
+    .pa-max-850{max-width:850px;margin:0 auto 18px}
+    .pa-max-820{max-width:820px;margin:0 auto 18px}
+    .pa-cro-post-grid h2,
+    .pa-faq-block h2,
+    .pa-related-block h2{margin:0 0 10px;font-size:28px;line-height:1.2;color:#111;font-weight:800}
+    .pa-cro-post-grid p,
+    .pa-faq-block p,
+    .pa-related-block p{margin:0;font-size:15px;line-height:1.7;color:#5d5d5d}
+
+    .pa-trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 18px}
+    .pa-trust-item{background:#fff;border:1px solid #ececec;border-radius:14px;padding:14px 12px;text-align:center}
+    .pa-icon{font-size:22px;line-height:1;margin-bottom:8px}
+    .pa-trust-title{font-size:14px;font-weight:800;color:#111;margin-bottom:4px}
+    .pa-trust-text{font-size:12px;line-height:1.5;color:#666}
+
+    .pa-cta-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:14px;margin-top:10px}
+    .pa-dark-card{background:#111;border-radius:18px;padding:20px 18px;color:#fff}
+    .pa-dark-card h3,.pa-warm-card h3,.pa-related-card h3{margin:0 0 8px;font-size:22px;line-height:1.2;font-weight:800}
+    .pa-dark-card p{margin:0 0 14px;color:rgba(255,255,255,.82)}
+    .pa-warm-card{background:linear-gradient(135deg,#fff7ed 0%,#fff 100%);border:1px solid #f1dfc8;border-radius:18px;padding:20px 18px}
+    .pa-warm-card p{margin:0 0 14px;color:#5c5c5c}
+    .pa-label{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.78;margin-bottom:8px}
+    .pa-label-warm{color:#9a5a00;opacity:1}
+
+    .pa-btn{display:inline-block;text-decoration:none;font-size:14px;font-weight:800;padding:12px 18px;border-radius:12px}
+    .pa-btn-light{background:#fff;color:#111}
+    .pa-btn-dark{background:#111;color:#fff}
+
+    .pa-faq-block{margin:28px 0 18px}
+    .pa-faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .pa-faq-item{border:1px solid #e9e9e9;border-radius:14px;padding:14px 16px;background:#fafafa}
+    .pa-faq-item summary{cursor:pointer;font-size:15px;font-weight:800;color:#111}
+    .pa-faq-answer{margin-top:10px;font-size:14px;line-height:1.7;color:#555}
+    .pa-bottom-cta{margin-top:18px;padding-top:18px;border-top:1px solid #ededed;text-align:center}
+    .pa-bottom-text{font-size:14px;color:#555;line-height:1.7;margin-bottom:12px}
+
+    .pa-related-block{margin:28px 0 22px}
+    .pa-related-head{margin-bottom:18px}
+    .pa-related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .pa-related-card{text-decoration:none;display:block;border:1px solid #e7e7e7;border-radius:18px;background:#fafafa;padding:18px 16px;color:#111}
+    .pa-related-card-warm{background:linear-gradient(135deg,#fff7ed 0%,#fff 100%)}
+    .pa-related-card-dark{background:#111;border-color:#111;color:#fff}
+    .pa-related-card p{margin:0 0 14px;font-size:14px;line-height:1.7;color:#5d5d5d}
+    .pa-related-card-dark p{color:rgba(255,255,255,.82)}
+    .pa-card-icon{font-size:24px;line-height:1;margin-bottom:12px}
+    .pa-related-card span{display:inline-block;font-size:13px;font-weight:800;color:#111}
+    .pa-related-card-dark span{color:#fff}
+
+    @media (max-width: 990px){
+      .pa-trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .pa-cta-grid{grid-template-columns:1fr}
+      .pa-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+
+    @media (max-width: 768px){
+      .pa-cro-post-grid h2,
+      .pa-faq-block h2,
+      .pa-related-block h2{font-size:24px}
+      .pa-dark-card h3,.pa-warm-card h3,.pa-related-card h3{font-size:20px}
+      .pa-faq-grid{grid-template-columns:1fr}
+      .pa-faq-item summary{font-size:14px;line-height:1.5}
+    }
+
+    @media (max-width: 520px){
+      .pa-trust-grid{grid-template-columns:1fr}
+      .pa-related-grid{grid-template-columns:1fr}
+    }
+  </style>
+{% endif %}

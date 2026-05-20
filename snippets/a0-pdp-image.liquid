@@ -1,0 +1,19 @@
+{%- liquid
+  assign pa_base = base | strip
+  assign pa_alt = alt | default: ''
+  assign pa_class = class | default: 'a0-image'
+  assign pa_loading = loading | default: 'lazy'
+
+  assign pa_src_jpg = pa_base | append: '.jpg' | file_url
+  assign pa_src_png = pa_base | append: '.png' | file_url
+  assign pa_src_webp = pa_base | append: '.webp' | file_url
+  assign pa_src_jpeg = pa_base | append: '.jpeg' | file_url
+-%}
+
+<img
+  src="{{ pa_src_jpg }}"
+  alt="{{ pa_alt | escape }}"
+  class="{{ pa_class }}"
+  loading="{{ pa_loading }}"
+  onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='{{ pa_src_png | escape }}';}else if(!this.dataset.f2){this.dataset.f2='1';this.src='{{ pa_src_webp | escape }}';}else if(!this.dataset.f3){this.dataset.f3='1';this.src='{{ pa_src_jpeg | escape }}';}"
+>

@@ -1,0 +1,52 @@
+<section class="page-width section-{{ section.id }}-padding">
+  <div style="max-width:1000px;margin:0 auto;padding:20px;border:1px solid #e8e8e8;border-radius:16px;background:#fff;">
+    <h2 style="margin:0 0 14px;font-size:26px;line-height:1.2;color:#111;">
+      Comparativa rápida: ¿qué consola retro portátil te conviene?
+    </h2>
+    <div style="display:grid;gap:10px;">
+      <div style="padding:12px;border-radius:12px;border:1px solid #111;background:#f9f9f9;">
+        <strong>RG36 Ultra (Mejor elección):</strong> la más equilibrada para la mayoría. Recomendación principal PocketArcade.
+      </div>
+      <div style="padding:12px;border-radius:12px;border:1px solid #e8e8e8;">
+        <strong>RG36S (entrada/general):</strong> ideal para empezar con presupuesto más ajustado.
+      </div>
+      <div style="padding:12px;border-radius:12px;border:1px solid #e8e8e8;">
+        <strong>RG35XX Pro (alternativa general):</strong> gran balance para usuarios frecuentes.
+      </div>
+      <div style="padding:12px;border-radius:12px;border:1px solid #e8e8e8;">
+        <strong>RG556 (premium aspiracional):</strong> opción de mayor potencia y experiencia superior.
+      </div>
+    </div>
+    <div style="margin-top:14px;">
+      <a href="/products/consola-retro-portatil-rg36-ultra" style="display:inline-block;background:#111;color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:700;">
+        Ver RG36 Ultra
+      </a>
+    </div>
+  </div>
+</section>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "RG36 Ultra Comparison",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 16 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 28 }
+  ],
+  "presets": [{ "name": "RG36 Ultra Comparison" }]
+}
+{% endschema %}

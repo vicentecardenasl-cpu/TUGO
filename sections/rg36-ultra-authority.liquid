@@ -1,0 +1,197 @@
+{%- assign featured_product = section.settings.featured_product -%}
+{%- if featured_product == blank -%}
+  {%- assign featured_product = all_products['consola-retro-portatil-rg36-ultra'] -%}
+{%- endif -%}
+<section class="page-width section-{{ section.id }}-padding">
+  <div style="max-width:1100px;margin:0 auto;padding:22px;border:1px solid #e8e8e8;border-radius:16px;background:#fff;">
+    <div style="display:grid;grid-template-columns:1fr;gap:20px;align-items:center;">
+      <div>
+        <h2 style="margin:0 0 10px;font-size:34px;line-height:1.2;color:#111;">
+          La mejor consola retro portátil en Chile: RG36 Ultra
+        </h2>
+        <p style="margin:0 0 12px;color:#444;line-height:1.6;">
+          Si buscas la <a href="/products/consola-retro-portatil-rg36-ultra">mejor consola retro portátil</a> para comprar hoy en Chile,
+          la RG36 Ultra es la recomendación principal por equilibrio entre precio, experiencia y facilidad de uso.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px;">
+          <span style="font-size:12px;font-weight:700;background:#fff4d6;color:#8a5a00;padding:6px 10px;border-radius:999px;">Alta demanda</span>
+          <span style="font-size:12px;font-weight:700;background:#eef7ee;color:#1f7a1f;padding:6px 10px;border-radius:999px;">Envío a todo Chile</span>
+          <span style="font-size:12px;font-weight:700;background:#eef2ff;color:#3347a9;padding:6px 10px;border-radius:999px;">Compra segura</span>
+        </div>
+        <div style="border:1px solid #efefef;border-radius:12px;padding:14px;background:#fafafa;margin:0 0 16px;">
+          <div style="font-size:13px;font-weight:800;color:#111;margin-bottom:8px;">⭐ La más recomendada en Chile</div>
+          <ul style="margin:0;padding-left:18px;line-height:1.7;color:#333;">
+            <li>WiFi integrado y lista para jugar</li>
+            <li>Más de +10.000 juegos clásicos</li>
+            <li>Excelente equilibrio entre precio y potencia</li>
+            <li>Ideal para comprar como regalo o uso diario</li>
+          </ul>
+        </div>
+        <a href="/products/consola-retro-portatil-rg36-ultra" style="display:inline-block;background:#111;color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:800;">
+          Comprar RG36 Ultra ahora
+        </a>
+      </div>
+      <div>
+        <a href="/products/consola-retro-portatil-rg36-ultra" style="display:block;text-decoration:none;">
+          {% render 'a0-pdp-image', base: 'r36w-hero', alt: 'Consola Retro Portátil RG36 ULTRA', class: 'a0-image' %}
+        </a>
+        {%- if featured_product -%}
+          <div style="padding:12px 2px 0;">
+            <div style="font-size:28px;font-weight:800;color:#111;line-height:1.2;margin:0 0 8px;">
+              {{ featured_product.title }}
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              {%- if featured_product.compare_at_price_max > featured_product.price -%}
+                <span style="font-size:22px;color:#666;text-decoration:line-through;">
+                  {{ featured_product.compare_at_price_max | money }}
+                </span>
+              {%- endif -%}
+              <span style="font-size:30px;font-weight:800;color:#111;">
+                {{ featured_product.price | money }}
+              </span>
+              {%- if featured_product.compare_at_price_max > featured_product.price -%}
+                <span style="font-size:12px;font-weight:800;background:#111;color:#fff;padding:6px 10px;border-radius:999px;">Oferta</span>
+              {%- endif -%}
+            </div>
+            {%- if featured_product.variants.size > 0 -%}
+              <div style="margin-top:14px;">
+                <div style="font-size:13px;font-weight:700;color:#444;margin:0 0 8px;">Tipo de consola recomendado</div>
+                {%- assign first_64 = blank -%}
+                {%- assign first_128 = blank -%}
+                {%- assign selected_variant_id = request.params.variant | default: '' -%}
+                {%- for variant in featured_product.variants -%}
+                  {%- assign t = variant.title | downcase -%}
+                  {%- if first_64 == blank and t contains '64gb' -%}
+                    {%- assign first_64 = variant -%}
+                  {%- endif -%}
+                  {%- if first_128 == blank and t contains '128gb' -%}
+                    {%- assign first_128 = variant -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- if selected_variant_id == blank and first_64 -%}
+                  {%- assign selected_variant_id = first_64.id -%}
+                {%- endif -%}
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  {%- if first_64 -%}
+                    {%- assign macro_64_active = false -%}
+                    {%- if selected_variant_id == blank or selected_variant_id == first_64.id -%}
+                      {%- assign macro_64_active = true -%}
+                    {%- elsif selected_variant_id != blank -%}
+                      {%- for variant in featured_product.variants -%}
+                        {%- assign vt_down = variant.title | downcase -%}
+                        {%- if variant.id == selected_variant_id and vt_down contains '64gb' -%}
+                          {%- assign macro_64_active = true -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endif -%}
+                    <a
+                      href="{{ featured_product.url }}?variant={{ first_64.id }}"
+                      style="display:inline-block;text-decoration:none;padding:10px 14px;border-radius:999px;border:1px solid {% if macro_64_active %}#111{% else %}#d9d9d9{% endif %};background:{% if macro_64_active %}#111{% else %}#fff{% endif %};color:{% if macro_64_active %}#fff{% else %}#111{% endif %};font-size:13px;font-weight:800;"
+                    >
+                      64GB +20.000 juegos
+                    </a>
+                  {%- endif -%}
+                  {%- if first_128 -%}
+                    {%- assign macro_128_active = false -%}
+                    {%- if selected_variant_id != blank -%}
+                      {%- for variant in featured_product.variants -%}
+                        {%- assign vt_down = variant.title | downcase -%}
+                        {%- if variant.id == selected_variant_id and vt_down contains '128gb' -%}
+                          {%- assign macro_128_active = true -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endif -%}
+                    <a
+                      href="{{ featured_product.url }}?variant={{ first_128.id }}"
+                      style="display:inline-block;text-decoration:none;padding:10px 14px;border-radius:999px;border:1px solid {% if macro_128_active %}#111{% else %}#d9d9d9{% endif %};background:{% if macro_128_active %}#111{% else %}#fff{% endif %};color:{% if macro_128_active %}#fff{% else %}#111{% endif %};font-size:13px;font-weight:800;"
+                    >
+                      128GB +35.000 juegos
+                    </a>
+                  {%- endif -%}
+                </div>
+                <div style="font-size:13px;font-weight:700;color:#444;margin:12px 0 8px;">Color</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  {%- for variant in featured_product.variants -%}
+                    {%- assign variant_title_down = variant.title | downcase -%}
+                    {%- if variant_title_down contains '64gb' -%}
+                      {%- assign color_label = 'Negro' -%}
+                      {%- assign swatch_bg = '#111' -%}
+                      {%- assign swatch_border = '#111' -%}
+                      {%- if variant_title_down contains 'blanco' -%}
+                        {%- assign color_label = 'Blanco' -%}
+                        {%- assign swatch_bg = '#fff' -%}
+                        {%- assign swatch_border = '#cfcfcf' -%}
+                      {%- elsif variant_title_down contains 'púrpura' or variant_title_down contains 'purpura' -%}
+                        {%- assign color_label = 'Púrpura' -%}
+                        {%- assign swatch_bg = '#9a55d9' -%}
+                        {%- assign swatch_border = '#9a55d9' -%}
+                      {%- endif -%}
+                      {%- assign is_active = false -%}
+                      {%- if selected_variant_id != blank and selected_variant_id == variant.id -%}
+                        {%- assign is_active = true -%}
+                      {%- endif -%}
+                      <a
+                        href="{{ featured_product.url }}?variant={{ variant.id }}"
+                        aria-label="Color {{ color_label }}"
+                        title="{{ color_label }}"
+                        style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;border:1px solid {{ swatch_border }};background:{{ swatch_bg }};text-decoration:none;{% if is_active %}box-shadow:0 0 0 3px #111;transform:scale(1.04);{% endif %}"
+                      >
+                        <span style="position:absolute;left:-9999px;">{{ color_label }}</span>
+                      </a>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    .section-{{ section.id }}-padding > div > div {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 26px !important;
+    }
+  }
+  .section-{{ section.id }}-padding .a0-image {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid #ececec;
+    display: block;
+  }
+  .section-{{ section.id }}-padding a[href*='?variant='] {
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .section-{{ section.id }}-padding a[href*='?variant=']:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0,0,0,.12);
+    border-color: #111 !important;
+  }
+{%- endstyle -%}
+
+{% schema %}
+{
+  "name": "RG36 Ultra Authority",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "product", "id": "featured_product", "label": "Producto principal" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 32 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 24 }
+  ],
+  "presets": [{ "name": "RG36 Ultra Authority" }]
+}
+{% endschema %}

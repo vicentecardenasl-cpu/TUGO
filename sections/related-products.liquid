@@ -1,0 +1,316 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'section-related-products.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.image_shape == 'blob' %}
+  {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <product-recommendations
+    class="related-products page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.products_to_show }}"
+    data-section-id="{{ section.id }}"
+    data-product-id="{{ product.id }}"
+  >
+    {% assign pa_current_product_handle = product.handle %}
+    {% assign pa_console_pool_handles_raw = section.settings.console_pool_handles | strip %}
+    {% if pa_console_pool_handles_raw == blank %}
+      {% assign pa_console_pool_handles_raw = 'consola-retro-portatil-rg36-ultra,consola-retro-portatil-rg35xx-pro,rg40xx-h,rg556,consola-portatil-rg556-android-ps2-8gb-ram,rg36s-consola-retro-portatil' %}
+    {% endif %}
+    {% unless pa_console_pool_handles_raw contains 'consola-retro-portatil-rg36-ultra' %}{% assign pa_console_pool_handles_raw = pa_console_pool_handles_raw | append: ',consola-retro-portatil-rg36-ultra' %}{% endunless %}
+    {% unless pa_console_pool_handles_raw contains 'consola-retro-portatil-rg35xx-pro' %}{% assign pa_console_pool_handles_raw = pa_console_pool_handles_raw | append: ',consola-retro-portatil-rg35xx-pro' %}{% endunless %}
+    {% unless pa_console_pool_handles_raw contains 'rg40xx-h' %}{% assign pa_console_pool_handles_raw = pa_console_pool_handles_raw | append: ',rg40xx-h' %}{% endunless %}
+    {% unless pa_console_pool_handles_raw contains 'rg556' %}{% assign pa_console_pool_handles_raw = pa_console_pool_handles_raw | append: ',rg556' %}{% endunless %}
+    {% unless pa_console_pool_handles_raw contains 'consola-portatil-rg556-android-ps2-8gb-ram' %}{% assign pa_console_pool_handles_raw = pa_console_pool_handles_raw | append: ',consola-portatil-rg556-android-ps2-8gb-ram' %}{% endunless %}
+    {% unless pa_console_pool_handles_raw contains 'rg36s-consola-retro-portatil' %}{% assign pa_console_pool_handles_raw = pa_console_pool_handles_raw | append: ',rg36s-consola-retro-portatil' %}{% endunless %}
+    {% assign pa_console_pool_handles = pa_console_pool_handles_raw | replace: ' ', '' | split: ',' %}
+
+    {% assign pa_console_count = 0 %}
+    {% assign pa_seen_handles = '|' %}
+    {% for pa_pool_handle in pa_console_pool_handles %}
+      {% if pa_pool_handle != blank and pa_pool_handle != pa_current_product_handle %}
+        {% assign pa_handle_is_accessory = false %}
+        {% if pa_pool_handle contains 'pack-proteccion' or pa_pool_handle contains 'tarjeta-' or pa_pool_handle contains 'funda' %}
+          {% assign pa_handle_is_accessory = true %}
+        {% endif %}
+        {% if pa_handle_is_accessory == false %}
+          {% assign pa_pool_candidate = all_products[pa_pool_handle] %}
+          {% assign pa_pool_candidate_token = '|' | append: pa_pool_handle | append: '|' %}
+          {% if pa_pool_candidate != blank %}
+            {% unless pa_seen_handles contains pa_pool_candidate_token %}
+              {% assign pa_console_count = pa_console_count | plus: 1 %}
+              {% assign pa_seen_handles = pa_seen_handles | append: pa_pool_handle | append: '|' %}
+            {% endunless %}
+          {% endif %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+
+    {% if pa_console_count > 0 %}
+      <h2 class="related-products__heading inline-richtext {{ section.settings.heading_size }}">
+        {{ section.settings.heading }}
+      </h2>
+      <ul
+        class="grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
+        role="list"
+      >
+        {% assign skip_card_product_styles = false %}
+        {% assign pa_rendered_count = 0 %}
+        {% assign pa_rendered_handles = '|' %}
+        {% for pa_pool_handle in pa_console_pool_handles %}
+          {% if pa_pool_handle != blank and pa_pool_handle != pa_current_product_handle %}
+            {% assign pa_handle_is_accessory = false %}
+            {% if pa_pool_handle contains 'pack-proteccion' or pa_pool_handle contains 'tarjeta-' or pa_pool_handle contains 'funda' %}
+              {% assign pa_handle_is_accessory = true %}
+            {% endif %}
+            {% if pa_handle_is_accessory == false %}
+              {% assign pa_pool_candidate = all_products[pa_pool_handle] %}
+              {% assign pa_pool_candidate_token = '|' | append: pa_pool_handle | append: '|' %}
+              {% if pa_pool_candidate != blank %}
+                {% unless pa_rendered_handles contains pa_pool_candidate_token %}
+                  {% if pa_rendered_count < section.settings.products_to_show %}
+                    <li class="grid__item">
+                      {% render 'card-product',
+                        card_product: pa_pool_candidate,
+                        media_aspect_ratio: section.settings.image_ratio,
+                        image_shape: section.settings.image_shape,
+                        show_secondary_image: section.settings.show_secondary_image,
+                        show_vendor: section.settings.show_vendor,
+                        show_rating: section.settings.show_rating,
+                        skip_styles: skip_card_product_styles
+                      %}
+                    </li>
+                    {% assign skip_card_product_styles = true %}
+                    {% assign pa_rendered_count = pa_rendered_count | plus: 1 %}
+                    {% assign pa_rendered_handles = pa_rendered_handles | append: pa_pool_handle | append: '|' %}
+                  {% endif %}
+                {% endunless %}
+              {% endif %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </product-recommendations>
+  {% if section.settings.image_shape == 'arch' %}
+    {{ 'mask-arch.svg' | inline_asset_content }}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.related-products.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.related-products.settings.paragraph__1.content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "t:sections.related-products.settings.paragraph__1.default",
+      "label": "t:sections.related-products.settings.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "hxl",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "hxxl",
+          "label": "t:sections.all.heading_size.options__5.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.related-products.settings.products_to_show.label"
+    },
+    {
+      "type": "textarea",
+      "id": "console_pool_handles",
+      "label": "Pool de consolas (handles, coma)",
+      "default": "consola-retro-portatil-rg36-ultra,consola-retro-portatil-rg35xx-pro,rg40xx-h,rg556,consola-portatil-rg556-android-ps2-8gb-ram,rg36s-consola-retro-portatil",
+      "info": "Solo mostrará consolas de esta lista en related products"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.related-products.settings.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "default": "2",
+      "label": "t:sections.related-products.settings.columns_mobile.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.related-products.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.related-products.settings.columns_mobile.options__2.label"
+        }
+      ]    
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.related-products.settings.header__2.content"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.related-products.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.related-products.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.related-products.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.related-products.settings.image_ratio.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.all.image_shape.options__1.label"
+        },
+        {
+          "value": "arch",
+          "label": "t:sections.all.image_shape.options__2.label"
+        },
+        {
+          "value": "blob",
+          "label": "t:sections.all.image_shape.options__3.label"
+        },
+        {
+          "value": "chevronleft",
+          "label": "t:sections.all.image_shape.options__4.label"
+        },
+        {
+          "value": "chevronright",
+          "label": "t:sections.all.image_shape.options__5.label"
+        },
+        {
+          "value": "diamond",
+          "label": "t:sections.all.image_shape.options__6.label"
+        },
+        {
+          "value": "parallelogram",
+          "label": "t:sections.all.image_shape.options__7.label"
+        },
+        {
+          "value": "round",
+          "label": "t:sections.all.image_shape.options__8.label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.all.image_shape.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.related-products.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "t:sections.related-products.settings.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "t:sections.related-products.settings.show_rating.label",
+      "info": "t:sections.related-products.settings.show_rating.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,31 @@
+﻿{% liquid
+  assign pa_chip_1 = '&#128666;|||Envios a todo Chile'
+  assign pa_chip_2 = '&#128274;|||Pago 100% seguro'
+  assign pa_chip_3 = '&#11088;|||Clientes verificados'
+
+  assign pa_trust_title = '&#128274; Compra con total confianza'
+  assign pa_trust_body = 'Pago seguro con Webpay, debito y credito. Envios a todo Chile y soporte post compra PocketArcade.'
+
+  assign pa_benefit_1 = '&#127918;|||Miles de juegos listos para jugar'
+  assign pa_benefit_2 = '&#9889;|||Sin internet ni configuracion'
+  assign pa_benefit_3 = '&#9201;|||Tiempo estimado 7 a 14 dias habiles'
+
+  assign pa_sticky_meta = '&#128666; Envios a todo Chile'
+  assign pa_sticky_cta = 'Comprar ahora'
+  assign pa_sticky_scroll_threshold = '450'
+
+  assign pa_trust_item_1 = '&#128666;|||Envios a todo Chile'
+  assign pa_trust_item_2 = '&#9201;|||Tiempo estimado: 7 a 14 dias habiles'
+  assign pa_trust_item_3 = '&#128274;|||Pago seguro y protegido'
+  assign pa_trust_item_4 = '&#128737;&#65039;|||Garantia por fallas de fabrica'
+  assign pa_trust_item_5 = '&#9889;|||Alta demanda, stock limitado'
+
+  assign pa_compare_title = '&#127918; ¿Comparando modelos?'
+  assign pa_compare_text = 'Mira nuestra guia rapida para elegir segun precio, potencia y tipo de jugador.'
+  assign pa_compare_cta = 'Ver comparativa completa &rarr;'
+  assign pa_compare_page_url = pages['comparar-consolas-retro'].url | default: '/pages/comparar-consolas-retro'
+  assign pa_best_sellers_url = collections['consola-retro-mas-vendida-chile'].url | default: '/collections/consola-retro-mas-vendida-chile'
+  assign pa_budget_url = collections['consola-retro-barata-chile'].url | default: '/collections/consola-retro-barata-chile'
+  assign pa_premium_url = collections['consola-retro-premium-chile'].url | default: '/collections/consola-retro-premium-chile'
+%}
+{{ pa_chip_1 }}|||{{ pa_chip_2 }}|||{{ pa_chip_3 }}|||{{ pa_trust_title }}|||{{ pa_trust_body }}|||{{ pa_benefit_1 }}|||{{ pa_benefit_2 }}|||{{ pa_benefit_3 }}|||{{ pa_sticky_meta }}|||{{ pa_sticky_cta }}|||{{ pa_sticky_scroll_threshold }}|||{{ pa_trust_item_1 }}|||{{ pa_trust_item_2 }}|||{{ pa_trust_item_3 }}|||{{ pa_trust_item_4 }}|||{{ pa_trust_item_5 }}|||{{ pa_compare_title }}|||{{ pa_compare_text }}|||{{ pa_compare_cta }}|||{{ pa_compare_page_url }}|||{{ pa_best_sellers_url }}|||{{ pa_budget_url }}|||{{ pa_premium_url }}

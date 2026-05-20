@@ -1,0 +1,26 @@
+﻿<div class="pa-pdp-block pa-pdp-card">
+  <div class="pa-pdp-card-title">
+    {% liquid
+      capture pa_brand_config_raw
+        render 'pocketarcade-brand-config'
+      endcapture
+      assign pa_brand_config = pa_brand_config_raw | strip | split: '|||'
+      assign help_compare_page_url = pa_brand_config[30]
+      assign help_best_sellers_url = pa_brand_config[31]
+      assign help_budget_url = pa_brand_config[32]
+      assign help_premium_url = pa_brand_config[33]
+    %}
+    ❓ ¿No sabes cuál elegir?
+  </div>
+
+  <div class="pa-pdp-card-text">
+    Revisa nuestra comparativa rápida y descubre qué consola te conviene según precio, potencia y estilo de juego.
+  </div>
+
+  <div class="pa-pdp-pill-row">
+    <a class="pa-pdp-pill-link" href="{{ help_best_sellers_url }}">🔥 Más vendidas</a>
+    <a class="pa-pdp-pill-link" href="{{ help_budget_url }}">💸 Mejor precio</a>
+    <a class="pa-pdp-pill-link" href="{{ help_premium_url }}">🚀 Premium</a>
+    <a class="pa-pdp-pill-link" href="{{ help_compare_page_url }}">📊 Comparar</a>
+  </div>
+</div>

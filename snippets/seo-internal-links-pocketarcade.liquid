@@ -1,0 +1,27 @@
+{%- liquid
+  assign pa_rg36_url = '/products/consola-retro-portatil-rg36-ultra'
+  if all_products['consola-retro-portatil-rg36-ultra'] != blank
+    assign pa_rg36_url = all_products['consola-retro-portatil-rg36-ultra'].url
+  endif
+
+  assign pa_compare_url = '/pages/comparar-consolas-retro'
+  if pages['comparar-consolas-retro'] != blank
+    assign pa_compare_url = pages['comparar-consolas-retro'].url
+  endif
+
+  assign pa_best_url = '/collections/mejor-consola-retro-portatil-en-chile-2026'
+  if collections['mejor-consola-retro-portatil-en-chile-2026'] != blank
+    assign pa_best_url = collections['mejor-consola-retro-portatil-en-chile-2026'].url
+  endif
+
+  assign pa_shipping_url = '/collections/consola-retro-envio-a-todo-chile'
+  if collections['consola-retro-envio-a-todo-chile'] != blank
+    assign pa_shipping_url = collections['consola-retro-envio-a-todo-chile'].url
+  endif
+-%}
+<nav aria-label="Enlaces internos {{ shop.name }}" style="margin-top:12px;">
+  <a href="{{ pa_rg36_url }}">RG36 Ultra recomendada</a> ·
+  <a href="{{ pa_compare_url }}">comparar consolas retro</a> ·
+  <a href="{{ pa_best_url }}">mejor consola retro portátil</a> ·
+  <a href="{{ pa_shipping_url }}">consola retro portátil en Chile</a>
+</nav>

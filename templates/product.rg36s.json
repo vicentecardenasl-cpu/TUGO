@@ -1,0 +1,169 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "loox_reviews_loox_rating_VKQkDq": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-rating/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "contentSize": 16,
+            "pattern": "",
+            "hideText": false,
+            "alignment": "",
+            "layout": "",
+            "textColor": "",
+            "starColor": "",
+            "showAllReviews": false,
+            "looxOpenFloatingWidget": false,
+            "emptyRatingWidget": false
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "collapsible_tab_43CrcC": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Envío gratis a todo Chile",
+            "icon": "truck",
+            "content": "<p>Sabemos que estás esperando volver a jugar esos clásicos que marcaron tu infancia.<br/><br/>Por eso preparamos cada pedido cuidadosamente.</p><p>🛠 <strong>Preparación del pedido:</strong> 3 a 5 días hábiles<br/><br/>📦 <strong>Envío estimado:</strong> <strong>5 a 7 días</strong> hábiles</p><p>Muy pronto tendrás en tus manos <strong>miles de juegos retro listos para volver a vivirlos.</strong></p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_CqDQef": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Garantía de devolución",
+            "icon": "return",
+            "content": "<h2>🛡️ Compra con tranquilidad</h2><p>En <strong>PocketArcade</strong> queremos que tengas la mejor experiencia posible. Por eso todos nuestros productos pasan por un proceso de revisión antes de ser enviados.</p><p>✔ Productos revisados antes del despacho<br/><br/>✔ Soporte de atención al cliente<br/><br/>✔ Compra segura</p><h3>Garantía por fallas o productos dañados</h3><p>Si tu producto <strong>llega dañado, roto o presenta fallas de fábrica</strong>, podrás hacer uso de la <strong>garantía legal vigente en Chile</strong>, que permite optar por <strong>cambio del producto, reparación o devolución del dinero dentro de los 6 meses posteriores a la compra</strong>, según lo establecido en la Ley del Consumidor.</p><h3>Devoluciones voluntarias</h3><p>Si deseas <strong>devolver el producto porque ya no lo quieres o no cumplió tus expectativas</strong>, puedes contactar a nuestro <strong>equipo de atención al cliente dentro de los primeros 15 días desde la recepción del pedido</strong>, quienes te indicarán los pasos para gestionar la devolución.</p><p><br/><strong>Compra con tranquilidad. Nuestro equipo estará disponible para ayudarte durante todo el proceso.</strong><br/><br/></p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_QReJfT": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Descuento por tiempo limitado",
+            "icon": "price_tag",
+            "content": "<p>Cuando finalice esta promoción, el precio del producto volverá a su valor original.<br/><br/></p>",
+            "page": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "loox_reviews_loox_rating_VKQkDq",
+        "variant_picker",
+        "quantity_selector",
+        "collapsible_tab_43CrcC",
+        "collapsible_tab_CqDQef",
+        "collapsible_tab_QReJfT",
+        "buy_buttons",
+        "description"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "stacked",
+        "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "pocketarcade_custom": {
+      "type": "pdp-rg36s",
+      "settings": {}
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Tambi\u00e9n te puede gustar",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "177265441778761f23": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_dynamic_section_3Ywa4H": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-dynamic-section/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "reviews_to_display": "",
+            "default_tab": "automatic",
+            "only_photos": false,
+            "aggregated": false,
+            "limit": 20,
+            "hide_thumbnails": false,
+            "maxwidth": 1080,
+            "is_sample": true
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_dynamic_section_3Ywa4H"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "pocketarcade_custom",
+    "related-products",
+    "177265441778761f23"
+  ]
+}

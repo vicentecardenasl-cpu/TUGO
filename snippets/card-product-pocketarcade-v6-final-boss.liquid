@@ -1,0 +1,756 @@
+{% comment %}
+  PocketArcade - card-product PRO MAX V6 FINAL BOSS
+  Jerarquia visual avanzada para collections
+  - mantiene grid estable
+  - destaca recomendada / equilibrio / economica / premium / regalo
+  - sube CTR a PDP
+  - V6 agrega nombre de producto + compatibilidad inteligente
+  - V6 prioriza metafields y deja fallback seguro por handle
+  - V6 soporta presets por contexto de card
+  - V6 soporta chips, resumen, texto completo y consolas destacadas
+  - V6 permite controlar densidad visual sin tocar codigo
+{% endcomment %}
+
+{%- unless skip_styles -%}
+  {{ 'component-rating.css' | asset_url | stylesheet_tag }}
+  {{ 'component-volume-pricing.css' | asset_url | stylesheet_tag }}
+  {{ 'component-price.css' | asset_url | stylesheet_tag }}
+  {{ 'quick-order-list.css' | asset_url | stylesheet_tag }}
+  {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
+{%- endunless -%}
+
+{%- liquid
+  assign ratio = 1
+
+  if card_product and card_product != empty
+    if card_product.featured_media and media_aspect_ratio == 'portrait'
+      assign ratio = 0.8
+    elsif card_product.featured_media and media_aspect_ratio == 'adapt'
+      assign ratio = card_product.featured_media.aspect_ratio
+    endif
+  elsif media_aspect_ratio == 'portrait'
+    assign ratio = 0.8
+  endif
+
+  if ratio == 0 or ratio == null
+    assign ratio = 1
+  endif
+-%}
+
+{%- if card_product and card_product != empty -%}
+  {%- liquid
+    assign pa_badge_top = ''
+    assign pa_badge_bg = '#111'
+    assign pa_urgency = ''
+    assign pa_micro_badge = ''
+    assign pa_bundle_hint = ''
+    assign pa_cta_text = 'Ver consola'
+    assign pa_subtext = ''
+    assign pa_recommendation = ''
+    assign pa_shipping_note = '&#x1F69A; Envios a todo Chile'
+    assign pa_social_hint = '&#x1F3AE; Lista para jugar'
+    assign pa_price_helper = ''
+    assign pa_footer_note = ''
+    assign pa_compare_label = ''
+    assign pa_icon_emoji = '&#x1F3AE;'
+    assign pa_highlight_1 = ''
+    assign pa_highlight_2 = ''
+    assign pa_highlight_3 = ''
+    assign pa_trust_note = '&#x1F512; Compra segura'
+    assign pa_cta_bg = '#111'
+    assign pa_cta_text_color = '#fff'
+    assign pa_card_border = '#e8e8e8'
+    assign pa_card_shadow = '0 8px 22px rgba(0,0,0,.06)'
+    assign pa_card_bg = '#fff'
+    assign pa_top_strip = ''
+    assign pa_top_strip_bg = ''
+    assign pa_is_featured = false
+
+    assign pa_product_name_desc = card_product.metafields.custom.card_product_name.value | default: card_product.title
+    assign pa_compatibility_desc = ''
+    assign pa_compatibility_label = card_product.metafields.custom.compatibility_label.value | default: 'Compatible con'
+
+    assign pa_card_context = card_product.metafields.custom.card_context_preset.value | default: 'balanced'
+    assign pa_show_product_name = card_product.metafields.custom.show_product_name.value
+    assign pa_show_compatibility_text = card_product.metafields.custom.show_compatibility_text.value
+    assign pa_show_compatibility_chips = card_product.metafields.custom.show_compatibility_chips.value
+    assign pa_show_compatibility_summary = card_product.metafields.custom.show_compatibility_summary.value
+    assign pa_chip_limit = card_product.metafields.custom.compatibility_chips_limit.value
+    assign pa_summary_prefix = card_product.metafields.custom.compatibility_summary_prefix.value | default: 'Y además corre'
+    assign pa_chip_overflow_label = card_product.metafields.custom.compatibility_overflow_label.value | default: '+ más sistemas'
+    assign pa_featured_compatibility_list = card_product.metafields.custom.featured_compatible_consoles_list.value
+
+    case pa_card_context
+      when 'minimal'
+        if pa_show_product_name == blank
+          assign pa_show_product_name = false
+        endif
+        if pa_show_compatibility_chips == blank
+          assign pa_show_compatibility_chips = true
+        endif
+        if pa_show_compatibility_summary == blank
+          assign pa_show_compatibility_summary = false
+        endif
+        if pa_show_compatibility_text == blank
+          assign pa_show_compatibility_text = false
+        endif
+        if pa_chip_limit == blank
+          assign pa_chip_limit = 3
+        endif
+
+      when 'technical'
+        if pa_show_product_name == blank
+          assign pa_show_product_name = true
+        endif
+        if pa_show_compatibility_chips == blank
+          assign pa_show_compatibility_chips = true
+        endif
+        if pa_show_compatibility_summary == blank
+          assign pa_show_compatibility_summary = false
+        endif
+        if pa_show_compatibility_text == blank
+          assign pa_show_compatibility_text = true
+        endif
+        if pa_chip_limit == blank
+          assign pa_chip_limit = 6
+        endif
+
+      when 'visual'
+        if pa_show_product_name == blank
+          assign pa_show_product_name = true
+        endif
+        if pa_show_compatibility_chips == blank
+          assign pa_show_compatibility_chips = true
+        endif
+        if pa_show_compatibility_summary == blank
+          assign pa_show_compatibility_summary = true
+        endif
+        if pa_show_compatibility_text == blank
+          assign pa_show_compatibility_text = false
+        endif
+        if pa_chip_limit == blank
+          assign pa_chip_limit = 4
+        endif
+
+      else
+        if pa_show_product_name == blank
+          assign pa_show_product_name = true
+        endif
+        if pa_show_compatibility_chips == blank
+          assign pa_show_compatibility_chips = true
+        endif
+        if pa_show_compatibility_summary == blank
+          assign pa_show_compatibility_summary = true
+        endif
+        if pa_show_compatibility_text == blank
+          assign pa_show_compatibility_text = false
+        endif
+        if pa_chip_limit == blank
+          assign pa_chip_limit = 4
+        endif
+    endcase
+
+    assign pa_compatibility_list = card_product.metafields.custom.compatible_consoles_list.value
+
+    if pa_compatibility_list != blank
+      assign pa_compatibility_desc = pa_compatibility_list | join: ', '
+    elsif card_product.metafields.custom.compatible_consoles.value != blank
+      assign pa_compatibility_desc = card_product.metafields.custom.compatible_consoles.value
+    endif
+
+    if pa_compatibility_desc == blank
+      case card_product.handle
+        when 'consola-retro-portatil-rg36-ultra'
+          assign pa_compatibility_desc = 'Atari 2600, NES, Master System, Game Boy, Mega Drive, SNES, Game Boy Color, PlayStation 1, Nintendo 64, Game Boy Advance, Nintendo DS, PSP, DreamCast'
+        when 'consola-retro-portatil-rg35xx-pro'
+          assign pa_compatibility_desc = 'Atari 2600, NES, Master System, Game Boy, Mega Drive, SNES, Game Boy Color, PlayStation 1, Nintendo 64, Game Boy Advance, Nintendo DS, PSP, DreamCast'
+        when 'rg36s-consola-retro-portatil'
+          assign pa_compatibility_desc = 'Atari 2600, NES, Master System, Game Boy, Mega Drive, SNES, Game Boy Color, PlayStation 1, Game Boy Advance'
+        when 'rg40xx-h'
+          assign pa_compatibility_desc = 'Atari 2600, NES, Master System, Game Boy, Mega Drive, SNES, Game Boy Color, PlayStation 1, Nintendo 64, Game Boy Advance, Nintendo DS, PSP, DreamCast'
+        when 'rg556'
+          assign pa_compatibility_desc = 'Atari 2600, NES, Master System, Game Boy, Mega Drive, SNES, Game Boy Color, PlayStation 1, Nintendo 64, Game Boy Advance, Nintendo DS, PSP, DreamCast, Sega Saturn, Nintendo 3DS, GameCube, Wii, PlayStation 2'
+      endcase
+    endif
+
+    case card_product.handle
+      when 'consola-retro-portatil-rg36-ultra'
+        assign pa_badge_top = '&#x1F525; Más recomendada'
+        assign pa_badge_bg = '#111'
+        assign pa_urgency = '&#x1F525; Alta demanda'
+        assign pa_micro_badge = '&#x1F525; Top recomendada · &#x1F3AE; Lista para jugar'
+        assign pa_bundle_hint = '&#x1F392; Compatible con funda + bolso'
+        assign pa_cta_text = 'Ver recomendada'
+        assign pa_subtext = 'Muy buena para partir con una compra segura.'
+        assign pa_recommendation = 'Ideal si quieres una mejor compra que la básica sin irte a premium.'
+        assign pa_social_hint = pa_brand_commerce_config[5] | default: '&#x2705; Muy elegida por clientes PocketArcade'
+        assign pa_price_helper = 'Muy buena relación precio / experiencia'
+        assign pa_footer_note = 'Nostalgia portátil sin complicarte.'
+        assign pa_compare_label = 'Recomendada para la mayoría'
+        assign pa_icon_emoji = '&#x1F525;'
+        assign pa_highlight_1 = 'Top recomendada'
+        assign pa_highlight_2 = 'Buena compra'
+        assign pa_highlight_3 = 'Lista para jugar'
+        assign pa_cta_bg = '#111'
+        assign pa_cta_text_color = '#fff'
+        assign pa_card_border = '#111'
+        assign pa_card_shadow = '0 18px 38px rgba(0,0,0,.14)'
+        assign pa_top_strip = pa_brand_commerce_config[6] | default: 'RECOMENDACIÓN POCKETARCADE'
+        assign pa_top_strip_bg = '#111'
+        assign pa_is_featured = true
+
+      when 'consola-retro-portatil-rg35xx-pro'
+        assign pa_badge_top = '&#x1F3AF; Mejor equilibrio'
+        assign pa_badge_bg = '#2563eb'
+        assign pa_micro_badge = '&#x1F3AF; Mejor equilibrio · &#x1F69A; Chile'
+        assign pa_bundle_hint = '&#x1F4BE; Upgrade con memoria PS1'
+        assign pa_cta_text = 'Ver equilibrio'
+        assign pa_subtext = 'Excelente mezcla entre precio, formato y experiencia.'
+        assign pa_recommendation = 'Muy buena si quieres una opción completa sin subir demasiado.'
+        assign pa_social_hint = pa_brand_commerce_config[4] | default: '&#x2B50; De las más fáciles de recomendar'
+        assign pa_price_helper = 'Equilibrio fuerte entre costo y valor'
+        assign pa_footer_note = 'Muy buena compra para uso frecuente.'
+        assign pa_compare_label = 'Mejor equilibrio'
+        assign pa_icon_emoji = '&#x1F3AF;'
+        assign pa_highlight_1 = 'Muy equilibrada'
+        assign pa_highlight_2 = 'Uso frecuente'
+        assign pa_highlight_3 = 'Buena compra'
+        assign pa_cta_bg = '#111'
+        assign pa_cta_text_color = '#fff'
+        assign pa_card_border = '#dbeafe'
+        assign pa_card_shadow = '0 12px 28px rgba(37,99,235,.10)'
+
+      when 'rg36s-consola-retro-portatil'
+        assign pa_badge_top = '&#x1F4B8; Más económica'
+        assign pa_badge_bg = '#1f7a1f'
+        assign pa_micro_badge = '&#x1F4B8; Económica · &#x1F3AE; Entrada ideal'
+        assign pa_cta_text = 'Ver económica'
+        assign pa_subtext = 'Perfecta para entrar al mundo retro handheld.'
+        assign pa_recommendation = 'Ideal para regalo simple o nostalgia casual.'
+        assign pa_social_hint = pa_brand_commerce_config[4] | default: '&#x1F49A; Opción accesible para empezar'
+        assign pa_price_helper = 'La puerta de entrada más económica'
+        assign pa_footer_note = 'Buena para comprar sin gastar de más.'
+        assign pa_compare_label = 'Ideal para empezar'
+        assign pa_icon_emoji = '&#x1F4B8;'
+        assign pa_highlight_1 = 'Más accesible'
+        assign pa_highlight_2 = 'Fácil para empezar'
+        assign pa_highlight_3 = 'Juegos incluidos'
+        assign pa_cta_bg = '#111'
+        assign pa_cta_text_color = '#fff'
+        assign pa_card_border = '#d9f2d9'
+        assign pa_card_shadow = '0 12px 28px rgba(31,122,31,.08)'
+
+      when 'rg40xx-h'
+        assign pa_badge_top = '&#x1F381; Ideal regalo'
+        assign pa_badge_bg = '#d9480f'
+        assign pa_micro_badge = '&#x1F381; Regalo ideal · &#x2B50; Premium feel'
+        assign pa_bundle_hint = '&#x1F381; Ideal para bundle regalo'
+        assign pa_cta_text = 'Ver regalo ideal'
+        assign pa_subtext = 'Muy buena percepción de valor para sorprender.'
+        assign pa_recommendation = 'Excelente si buscas algo más premium en formato horizontal.'
+        assign pa_social_hint = pa_brand_commerce_config[4] | default: '&#x1F381; Muy buena para regalar'
+        assign pa_price_helper = 'Sube la percepción de valor'
+        assign pa_footer_note = 'Perfecta para sorprender con nostalgia.'
+        assign pa_compare_label = 'Gran opción para regalo'
+        assign pa_icon_emoji = '&#x1F381;'
+        assign pa_highlight_1 = 'Formato premium'
+        assign pa_highlight_2 = 'Muy regalable'
+        assign pa_highlight_3 = 'Buena percepción'
+        assign pa_cta_bg = '#111'
+        assign pa_cta_text_color = '#fff'
+        assign pa_card_border = '#ffe5d6'
+        assign pa_card_shadow = '0 12px 28px rgba(217,72,15,.08)'
+
+      when 'rg556'
+        assign pa_badge_top = '&#x2B50; Premium'
+        assign pa_badge_bg = '#7a5cff'
+        assign pa_urgency = '&#x26A1; Stock limitado'
+        assign pa_micro_badge = '&#x2B50; Alta gama · &#x1F680; Mejor experiencia'
+        assign pa_bundle_hint = '&#x1F4BE; Upgrade con memoria PS2'
+        assign pa_cta_text = 'Ver premium'
+        assign pa_subtext = 'La opción más completa para una experiencia superior.'
+        assign pa_recommendation = 'Ideal si quieres potencia, mejor pantalla y sensación premium.'
+        assign pa_social_hint = pa_brand_commerce_config[4] | default: '&#x1F680; Para quienes quieren ir a otro nivel'
+        assign pa_price_helper = 'Ticket alto con valor percibido fuerte'
+        assign pa_footer_note = pa_brand_commerce_config[7] | default: 'La experiencia más premium de PocketArcade.'
+        assign pa_compare_label = 'Alta gama'
+        assign pa_icon_emoji = '&#x2B50;'
+        assign pa_highlight_1 = 'Experiencia premium'
+        assign pa_highlight_2 = 'Más potencia'
+        assign pa_highlight_3 = 'Mejor pantalla'
+        assign pa_cta_bg = '#111'
+        assign pa_cta_text_color = '#fff'
+        assign pa_card_border = '#ece7ff'
+        assign pa_card_shadow = '0 14px 32px rgba(122,92,255,.10)'
+    endcase
+
+    assign pa_cdn_card_image = card_product.metafields.custom.cdn_card_image.value
+    assign pa_variant_media = card_product.selected_or_first_available_variant.featured_media
+    assign pa_primary_media = pa_variant_media | default: card_product.featured_media | default: card_product.featured_image
+    assign pa_secondary_media = card_product.media[1]
+    assign pa_has_visual = false
+
+    if pa_cdn_card_image != blank or pa_primary_media != blank
+      assign pa_has_visual = true
+    endif
+
+    assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id
+  -%}
+
+  <div class="card-wrapper product-card-wrapper underline-links-hover" style="width:100%; height:100%; padding:0 12px; box-sizing:border-box; display:flex;">
+    <div
+      class="
+        card card--{{ settings.card_style }}
+        {% if pa_has_visual %} card--media{% else %} card--text{% endif %}
+        {% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}
+        {% if image_shape and image_shape != 'default' %} card--shape{% endif %}
+        {% if extend_height %} card--extend-height{% endif %}
+        {% if pa_has_visual == false and settings.card_style == 'card' %} ratio{% endif %}
+        {% if horizontal_class %} card--horizontal{% endif %}
+      "
+      style="
+        --ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;
+        width:100%;
+        max-width:290px;
+        margin:0 auto;
+        height:100%;
+        display:flex;
+        flex-direction:column;
+        border-radius:18px;
+        overflow:hidden;
+        background:{{ pa_card_bg }};
+        border:1.5px solid {{ pa_card_border }};
+        box-shadow:{{ pa_card_shadow }};
+        {% if pa_is_featured %}transform:translateY(-2px);{% endif %}
+      "
+    >
+      {% if pa_top_strip != blank %}
+        <div style="background:{{ pa_top_strip_bg }}; color:#fff; text-align:center; font-size:11px; font-weight:900; letter-spacing:.7px; padding:9px 10px;">
+          {{ pa_top_strip }}
+        </div>
+      {% endif %}
+
+      <div
+        class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if pa_has_visual or settings.card_style == 'standard' %} ratio{% endif %}"
+        style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
+      >
+        {%- if pa_has_visual -%}
+          <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}" style="position:relative;">
+            {% if pa_badge_top != blank %}
+              <div style="position:absolute; top:10px; left:10px; z-index:5; background:{{ pa_badge_bg }}; color:#fff; padding:7px 11px; border-radius:999px; font-size:12px; font-weight:800; box-shadow:0 6px 14px rgba(0,0,0,.16);">
+                {{ pa_badge_top }}
+              </div>
+            {% endif %}
+
+            {% if pa_urgency != blank %}
+              <div style="position:absolute; bottom:10px; left:10px; z-index:5; background:#fff; color:#111; padding:6px 10px; border-radius:999px; font-size:11px; font-weight:800; box-shadow:0 4px 10px rgba(0,0,0,.12);">
+                {{ pa_urgency }}
+              </div>
+            {% endif %}
+
+            {% if card_product.compare_at_price > card_product.price and card_product.available %}
+              <div style="position:absolute; top:10px; right:10px; z-index:5; background:#fff; color:#111; padding:6px 10px; border-radius:999px; font-size:11px; font-weight:800; box-shadow:0 4px 10px rgba(0,0,0,.12);">
+                Oferta
+              </div>
+            {% endif %}
+
+            <div class="media media--transparent media--hover-effect" style="background:#fff;">
+              <a
+                href="{{ card_product.url }}"
+                class="full-unstyled-link"
+                aria-label="{{ card_product.title | escape }}"
+                style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; background:#fff;"
+              >
+                {% if pa_cdn_card_image != blank %}
+                  <img
+                    src="{{ pa_cdn_card_image | escape }}"
+                    alt="{{ card_product.title | escape }}"
+                    class="motion-reduce"
+                    style="width:100%; height:100%; object-fit:contain; object-position:center; background:#fff;"
+                    {% unless lazy_load == false %}
+                      loading="lazy"
+                    {% endunless %}
+                    width="800"
+                    height="800"
+                  >
+                {% elsif pa_primary_media != blank %}
+                  <img
+                    src="{{ pa_primary_media | image_url: width: 800 }}"
+                    alt="{{ pa_primary_media.alt | default: card_product.title | escape }}"
+                    class="motion-reduce"
+                    style="width:100%; height:100%; object-fit:contain; object-position:center; background:#fff;"
+                    {% unless lazy_load == false %}
+                      loading="lazy"
+                    {% endunless %}
+                    width="{{ pa_primary_media.width }}"
+                    height="{{ pa_primary_media.height }}"
+                  >
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {% endif %}
+              </a>
+
+              {%- if pa_secondary_media != null and show_secondary_image and pa_cdn_card_image == blank -%}
+                <img
+                  src="{{ pa_secondary_media | image_url: width: 800 }}"
+                  alt="{{ pa_secondary_media.alt | default: card_product.title | escape }}"
+                  class="motion-reduce"
+                  style="width:100%; height:100%; object-fit:contain; object-position:center; background:#fff;"
+                  loading="lazy"
+                  width="{{ pa_secondary_media.width }}"
+                  height="{{ pa_secondary_media.height }}"
+                >
+              {%- endif -%}
+            </div>
+          </div>
+        {%- else -%}
+          <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
+            <div class="media media--transparent">
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="card__content" style="width:100%; padding:0 16px 16px 16px; box-sizing:border-box; display:flex; flex:1 1 auto;">
+        <div class="card__information" style="padding-top:14px; display:flex; flex-direction:column; flex:1 1 auto; min-width:0;">
+          <h3
+            class="card__heading{% if pa_has_visual or settings.card_style == 'standard' %} h5{% endif %}"
+            {% if pa_has_visual or settings.card_style == 'card' %}
+              id="title-{{ section_id }}-{{ card_product.id }}"
+            {% endif %}
+            style="margin-bottom:6px;"
+          >
+            <a
+              href="{{ card_product.url }}"
+              id="CardLink-{{ section_id }}-{{ card_product.id }}"
+              class="full-unstyled-link"
+              aria-labelledby="CardLink-{{ section_id }}-{{ card_product.id }} Badge-{{ section_id }}-{{ card_product.id }}"
+            >
+              {{ card_product.title | escape }}
+            </a>
+          </h3>
+
+          {% if pa_micro_badge != blank %}
+            <div style="font-size:11px; color:#666; font-weight:700; margin:6px 0 8px 0; line-height:1.35; letter-spacing:.1px;">
+              {{ pa_micro_badge }}
+            </div>
+          {% endif %}
+
+          {% if pa_subtext != blank %}
+            <div style="font-size:12px; color:#555; margin:0 0 8px 0; line-height:1.45;">
+              {{ pa_subtext }}
+            </div>
+          {% endif %}
+
+          {% if pa_show_product_name and pa_product_name_desc != blank %}
+            <div style="font-size:11px; color:#666; margin:0 0 6px 0; line-height:1.45;">
+              <div><strong>Producto:</strong> {{ pa_product_name_desc | escape }}</div>
+            </div>
+          {% endif %}
+
+          {% if pa_show_compatibility_chips %}
+            {% assign pa_render_chip_list = pa_featured_compatibility_list %}
+            {% if pa_render_chip_list == blank %}
+              {% assign pa_render_chip_list = pa_compatibility_list %}
+            {% endif %}
+
+            {% if pa_render_chip_list != blank %}
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px 0;">
+                {% for compat in pa_render_chip_list limit: pa_chip_limit %}
+                  <span style="display:inline-block; padding:6px 8px; border-radius:999px; background:#f8f8f8; border:1px solid #e8e8e8; font-size:10px; font-weight:700; color:#111; line-height:1;">
+                    {{ compat | escape }}
+                  </span>
+                {% endfor %}
+                {% if pa_render_chip_list.size > pa_chip_limit %}
+                  <span style="display:inline-block; padding:6px 8px; border-radius:999px; background:#fff; border:1px dashed #d8d8d8; font-size:10px; font-weight:700; color:#666; line-height:1;">
+                    {{ pa_chip_overflow_label }}
+                  </span>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endif %}
+
+          {% if pa_show_compatibility_summary and pa_compatibility_list != blank %}
+            {% assign pa_total_compat = pa_compatibility_list.size %}
+            {% assign pa_featured_total = 0 %}
+            {% if pa_featured_compatibility_list != blank %}
+              {% assign pa_featured_total = pa_featured_compatibility_list.size %}
+            {% else %}
+              {% assign pa_featured_total = pa_chip_limit %}
+            {% endif %}
+
+            {% if pa_total_compat > pa_featured_total %}
+              {% assign pa_remaining_count = pa_total_compat | minus: pa_featured_total %}
+              <div style="font-size:11px; color:#666; margin:0 0 8px 0; line-height:1.45;">
+                {{ pa_summary_prefix }} {{ pa_remaining_count }} sistema{% if pa_remaining_count != 1 %}s{% endif %}.
+              </div>
+            {% endif %}
+          {% endif %}
+
+          {% if pa_show_compatibility_text and pa_compatibility_desc != blank %}
+            <div style="font-size:11px; color:#666; margin:0 0 8px 0; line-height:1.45;">
+              <div><strong>{{ pa_compatibility_label | escape }}:</strong> {{ pa_compatibility_desc | escape }}</div>
+            </div>
+          {% endif %}
+
+          {% if pa_bundle_hint != blank %}
+            <div style="font-size:11px; color:#111; font-weight:700; margin:4px 0 8px 0; line-height:1.35;">
+              {{ pa_bundle_hint }}
+            </div>
+          {% endif %}
+
+          {% if pa_recommendation != blank %}
+            <div style="font-size:11px; color:#666; margin:0 0 10px 0; line-height:1.4;">
+              {{ pa_recommendation }}
+            </div>
+          {% endif %}
+
+          {% if pa_highlight_1 != blank or pa_highlight_2 != blank or pa_highlight_3 != blank %}
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px 0;">
+              {% if pa_highlight_1 != blank %}
+                <span style="display:inline-block; padding:6px 8px; border-radius:999px; background:#f6f6f6; border:1px solid #e8e8e8; font-size:10px; font-weight:700; color:#111;">
+                  {{ pa_highlight_1 }}
+                </span>
+              {% endif %}
+              {% if pa_highlight_2 != blank %}
+                <span style="display:inline-block; padding:6px 8px; border-radius:999px; background:#f6f6f6; border:1px solid #e8e8e8; font-size:10px; font-weight:700; color:#111;">
+                  {{ pa_highlight_2 }}
+                </span>
+              {% endif %}
+              {% if pa_highlight_3 != blank %}
+                <span style="display:inline-block; padding:6px 8px; border-radius:999px; background:#f6f6f6; border:1px solid #e8e8e8; font-size:10px; font-weight:700; color:#111;">
+                  {{ pa_highlight_3 }}
+                </span>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          <div class="card-information">
+            {%- if show_vendor -%}
+              <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
+              <div class="caption-with-letter-spacing light">{{ card_product.vendor }}</div>
+            {%- endif -%}
+
+            {%- if show_rating and card_product.metafields.reviews.rating.value != blank -%}
+              {% liquid
+                assign rating_decimal = 0
+                assign decimal = card_product.metafields.reviews.rating.value.rating | modulo: 1
+                if decimal >= 0.3 and decimal <= 0.7
+                  assign rating_decimal = 0.5
+                elsif decimal > 0.7
+                  assign rating_decimal = 1
+                endif
+              %}
+              <div
+                class="rating"
+                role="img"
+                aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: card_product.metafields.reviews.rating.value, rating_max: card_product.metafields.reviews.rating.value.scale_max }}"
+              >
+                <span
+                  aria-hidden="true"
+                  class="rating-star"
+                  style="--rating: {{ card_product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ card_product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
+                ></span>
+              </div>
+              <p class="rating-text caption">
+                <span aria-hidden="true">
+                  {{- card_product.metafields.reviews.rating.value }} /
+                  {{ card_product.metafields.reviews.rating.value.scale_max -}}
+                </span>
+              </p>
+              <p class="rating-count caption">
+                <span aria-hidden="true">({{ card_product.metafields.reviews.rating_count }})</span>
+                <span class="visually-hidden">
+                  {{- card_product.metafields.reviews.rating_count }}
+                  {{ 'accessibility.total_reviews' | t -}}
+                </span>
+              </p>
+            {%- endif -%}
+
+            {% render 'price', product: card_product, price_class: '', show_compare_at_price: true, show_unit_price: false %}
+          </div>
+
+          {% if pa_price_helper != blank %}
+            <div style="font-size:11px; color:#111; font-weight:700; margin:8px 0 0 0; line-height:1.35;">
+              {{ pa_price_helper }}
+            </div>
+          {% endif %}
+
+          <div style="display:flex; flex-direction:column; gap:4px; margin-top:8px;">
+            <div style="font-size:11px; color:#666; line-height:1.35;">
+              {{ pa_shipping_note }}
+            </div>
+            <div style="font-size:11px; color:#666; line-height:1.35;">
+              {{ pa_trust_note }}
+            </div>
+            {% if pa_social_hint != blank %}
+              <div style="font-size:11px; color:#666; line-height:1.35;">
+                {{ pa_social_hint }}
+              </div>
+            {% endif %}
+          </div>
+
+          {% if pa_compare_label != blank %}
+            <div style="margin-top:10px;">
+              <span style="display:inline-block; background:#f6f6f6; color:#111; border:1px solid #e7e7e7; padding:6px 10px; border-radius:999px; font-size:11px; font-weight:700; line-height:1;">
+                {{ pa_icon_emoji }} {{ pa_compare_label }}
+              </span>
+            </div>
+          {% endif %}
+
+          <div style="margin-top:auto; padding-top:12px;">
+            <a
+              href="{{ card_product.url }}"
+              style="display:block; width:100%; text-align:center; background:{{ pa_cta_bg }}; color:{{ pa_cta_text_color }}; text-decoration:none; padding:12px 14px; border-radius:12px; font-size:14px; font-weight:800; line-height:1.2;"
+            >
+              {{ pa_cta_text }}
+            </a>
+          </div>
+
+          {% if quick_add == 'standard' %}
+            <div class="quick-add no-js-hidden" style="margin-top:10px;">
+              {%- if card_product.variants_count == 1 and card_product.selling_plan_groups.size == 0 -%}
+                <product-form data-section-id="{{ section.id | default: section_id }}">
+                  {%- form 'product',
+                    card_product,
+                    id: product_form_id,
+                    class: 'form',
+                    novalidate: 'novalidate',
+                    data-type: 'add-to-cart-form'
+                  -%}
+                    <input
+                      type="hidden"
+                      name="id"
+                      value="{{ card_product.selected_or_first_available_variant.id }}"
+                      class="product-variant-id"
+                      {% if card_product.selected_or_first_available_variant.available == false %}
+                        disabled
+                      {% endif %}
+                    >
+                    <button
+                      id="{{ product_form_id }}-submit"
+                      type="submit"
+                      name="add"
+                      class="quick-add__submit button button--full-width button--secondary{% if horizontal_quick_add %} card--horizontal__quick-add{% endif %}"
+                      aria-haspopup="dialog"
+                      aria-labelledby="{{ product_form_id }}-submit title-{{ section_id }}-{{ card_product.id }}"
+                      aria-live="polite"
+                      data-sold-out-message="true"
+                      {% if card_product.selected_or_first_available_variant.available == false %}
+                        disabled
+                      {% endif %}
+                    >
+                      <span>
+                        {%- if card_product.selected_or_first_available_variant.available -%}
+                          {{ 'products.product.add_to_cart' | t }}
+                        {%- else -%}
+                          {{ 'products.product.sold_out' | t }}
+                        {%- endif -%}
+                      </span>
+                      <span class="sold-out-message hidden">
+                        {{ 'products.product.sold_out' | t }}
+                      </span>
+                      {%- if horizontal_quick_add -%}
+                        <span class="icon-wrap">
+                          {{- 'icon-plus.svg' | inline_asset_content -}}
+                        </span>
+                      {%- endif -%}
+                      {%- render 'loading-spinner' -%}
+                    </button>
+                  {%- endform -%}
+                </product-form>
+              {%- else -%}
+                <modal-opener
+                  id="QuickAdd-{{ card_product.id }}-{{ section_id }}"
+                  data-modal="#QuickAddModal-{{ card_product.id }}-{{ section_id }}"
+                >
+                  <button
+                    id="{{ product_form_id }}-submit"
+                    type="submit"
+                    name="add"
+                    class="quick-add__submit button button--full-width button--secondary"
+                    aria-haspopup="dialog"
+                    aria-labelledby="{{ product_form_id }}-submit title-{{ section_id }}-{{ card_product.id }}"
+                    data-product-url="{{ card_product.url }}"
+                  >
+                    {{ 'products.product.choose_options' | t }}
+                    {%- render 'loading-spinner' -%}
+                  </button>
+                </modal-opener>
+              {%- endif -%}
+            </div>
+          {% endif %}
+
+          {% if pa_footer_note != blank %}
+            <div style="font-size:11px; color:#666; margin:10px 0 0 0; line-height:1.35;">
+              {{ pa_footer_note }}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="card__badge {{ settings.badge_position }}">
+          {%- if card_product.available == false -%}
+            <span
+              id="Badge-{{ section_id }}-{{ card_product.id }}"
+              class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"
+            >
+              {{- 'products.product.sold_out' | t -}}
+            </span>
+          {%- elsif card_product.compare_at_price > card_product.price and card_product.available -%}
+            <span
+              id="Badge-{{ section_id }}-{{ card_product.id }}"
+              class="badge badge--bottom-left color-{{ settings.sale_badge_color_scheme }}"
+            >
+              {{- 'products.product.on_sale' | t -}}
+            </span>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+{%- else -%}
+  {%- liquid
+    assign placeholder = true
+  -%}
+  <div class="card-wrapper product-card-wrapper underline-links-hover" style="width:100%; height:100%;">
+    <div
+      class="
+        card card--{{ settings.card_style }}
+        {% if extend_height %} card--extend-height{% endif %}
+        {% if image_shape and image_shape != 'default' %} card--shape{% endif %}
+        {% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}
+      "
+      style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%; width:100%; height:100%;"
+    >
+      <div class="card__inner{% if settings.card_style == 'standard' %} color-{{ settings.card_color_scheme }} gradient{% endif %} ratio">
+        <div class="card__media {% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
+          <div class="media media--transparent">
+            {%- if placeholder_image -%}
+              {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- else -%}
+              {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+      <div class="card__content" style="width:100%; padding:0 18px 18px 18px; box-sizing:border-box;">
+        <div class="card__information">
+          <h3 class="card__heading card__heading--placeholder{% if settings.card_style == 'standard' %} h5{% endif %}">
+            <a role="link" aria-disabled="true" class="full-unstyled-link">
+              {{ 'onboarding.product_title' | t }}
+            </a>
+          </h3>
+          <div class="card-information">
+            {%- if show_vendor -%}
+              <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
+              <div class="caption-with-letter-spacing light">{{ 'products.product.vendor' | t }}</div>
+            {%- endif -%}
+            {% render 'price', placeholder: placeholder, show_compare_at_price: true %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

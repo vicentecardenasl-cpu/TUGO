@@ -1,0 +1,26 @@
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {
+      "@type":"ListItem",
+      "position":1,
+      "name":"Inicio",
+      "item":"{{ request.origin }}"
+    },
+    {
+      "@type":"ListItem",
+      "position":2,
+      "name":"Consolas Retro",
+      "item":"{{ request.origin }}{{ collections['consolas-retro'].url | default: '/collections/consolas-retro' }}"
+    },
+    {
+      "@type":"ListItem",
+      "position":3,
+      "name":"{{ product.title | escape }}",
+      "item":"{{ request.origin }}{{ product.url }}"
+    }
+  ]
+}
+</script>

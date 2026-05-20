@@ -1,0 +1,30 @@
+﻿{% if pack_product != blank %}
+  <div class="pa-upsells pa-pdp-upsells-wrap">
+    <div class="pa-pdp-upsells-header">
+      <h3 class="pa-pdp-upsells-title">
+        Completa tu compra 🎮
+      </h3>
+      <span class="pa-pdp-upsells-badge">
+        Recomendado
+      </span>
+    </div>
+
+    <p class="pa-pdp-upsells-text">
+      Aprovecha tu compra ahora y agrega accesorios útiles antes de finalizar el pedido.
+    </p>
+
+    <div class="pa-pdp-upsells-list">
+      {% render 'pocketarcade-product-upsell-pack-card', product: product, pack_product: pack_product %}
+      {% render 'pocketarcade-product-upsell-memory-card', product: product, memory_product: memory_product %}
+    </div>
+
+    <div class="pa-pdp-upsells-meta pa-pdp-upsells-meta--center">
+      ⏱ Tiempo estimado: 7 a 14 días hábiles.
+    </div>
+    <div class="pa-pdp-upsells-meta">
+      💡 Recomendado agregar ahora para recibir todo junto en el mismo pedido.
+    </div>
+  </div>
+
+  {% render 'pocketarcade-product-upsell-script' %}
+{% endif %}

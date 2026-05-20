@@ -1,0 +1,34 @@
+﻿{% capture pa_product_config %}
+  {% render 'pocketarcade-product-config', product: product %}
+{% endcapture %}
+{% assign pa_product_config = pa_product_config | strip | split: '|||' %}
+{% capture pa_brand_config %}
+  {% render 'pocketarcade-brand-config' %}
+{% endcapture %}
+{% assign pa_brand_config = pa_brand_config | strip | split: '|||' %}
+{% assign pa_intro_body = pa_product_config[5] %}
+{% assign pa_compare_title = pa_brand_config[27] %}
+{% assign pa_compare_text = pa_brand_config[28] %}
+{% assign pa_compare_cta = pa_brand_config[29] %}
+{% assign pa_compare_page_url = pa_brand_config[30] %}
+
+<div class="pa-pdp-block pa-pdp-copy-block">
+  <h2 class="pa-pdp-copy-title">
+    Consola retro {{ product.title }}
+  </h2>
+  <p>
+    {{ pa_intro_body }}
+  </p>
+</div>
+
+<div class="pa-pdp-block pa-pdp-card pa-pdp-compare-card">
+  <div class="pa-pdp-card-title">
+    {{ pa_compare_title }}
+  </div>
+  <div class="pa-pdp-card-text">
+    {{ pa_compare_text }}
+  </div>
+  <a class="pa-pdp-link-strong" href="{{ pa_compare_page_url }}">
+    {{ pa_compare_cta }}
+  </a>
+</div>

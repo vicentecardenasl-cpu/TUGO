@@ -1,0 +1,11 @@
+﻿{% liquid
+  capture pa_brand_config_raw
+    render 'pocketarcade-brand-config'
+  endcapture
+  assign pa_brand_config = pa_brand_config_raw | strip | split: '|||'
+%}
+<div class="pa-pdp-trust-item"><span>{{ pa_brand_config[17] }}</span><span>{{ pa_brand_config[18] }}</span></div>
+<div class="pa-pdp-trust-item"><span>{{ pa_brand_config[19] }}</span><span>{{ pa_brand_config[20] }}</span></div>
+<div class="pa-pdp-trust-item"><span>{{ pa_brand_config[21] }}</span><span>{{ pa_brand_config[22] }}</span></div>
+<div class="pa-pdp-trust-item"><span>{{ pa_brand_config[23] }}</span><span>{{ pa_brand_config[24] }}</span></div>
+<div class="pa-pdp-trust-item"><span>{{ pa_brand_config[25] }}</span><span>{{ pa_brand_config[26] }}</span></div>
